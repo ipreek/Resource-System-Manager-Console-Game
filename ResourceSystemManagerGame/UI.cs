@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.ComponentModel.DataAnnotations;
+using System.Text;
 using System.Threading.Tasks.Dataflow;
 
 namespace RSM;
@@ -16,9 +17,11 @@ public class TextLabel : IRenderable
     public List<object> paramList {get;set;} = new();
     public void Render()
     {
+        StringBuilder sb = new StringBuilder();
         foreach(object obj in paramList)
         {   
-            RenderedText +=  obj;
+            sb.AppendFormat(RenderedText, obj);
+            RenderedText = sb.ToString();
         }
         Console.Write(this.RenderedText);
     }
@@ -190,7 +193,7 @@ public class UiList<T>
             foreach(TextLabel tl in list)
             {   if(tl is Button){
                 sum++;
-                string newText = String.Format($"{sum}.{tl.Text} ");
+                string newText = $"{sum}.{tl.Text} ";
                 if ((tl as Button).IsChoosed == false){
                 tl.RenderedText = newText;}
                 tl.Render();
@@ -317,12 +320,10 @@ public class InputField : TextLabel, IRenderable
 {
 
     public object Input {get;set;}
-    public InputField (string text, out object input) : base(text)
+    public InputField (string locDict, out object input) : base(locDict)
     {
         input = null;
         this.Input = null;
-        this.Text = text;
-        this.RenderedText = text;
     }
 
     public void Render()

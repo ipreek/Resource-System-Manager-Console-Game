@@ -94,7 +94,7 @@ public static class GameMethods
             Dictionary<string, string> jsonstr = JsonSerializer.Deserialize<Dictionary<string,string>>(str11);
             title = jsonstr["title"];
             Action<object> changelang = Loc.GetLoc;
-            Button lang = new Button(title, changelang);
+            Button lang = new Button("title_ph", changelang, title);
             listOfElements.Add(lang);
             files.Add(str);
             index++;}
@@ -128,6 +128,9 @@ public static class GameMethods
     {
         InputField newCharName = new InputField("new_char_name", out object Name);
         Name = (string)Name;
+        #if !DEBUG
+        Console.Clear();
+        #endif
         newCharName.Render();
         
         Player player = new Player();
