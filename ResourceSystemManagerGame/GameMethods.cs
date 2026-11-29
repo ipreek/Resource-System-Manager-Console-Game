@@ -10,6 +10,7 @@ using System.Text.Json;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Reflection.Metadata.Ecma335;
+using System.Runtime.Intrinsics.X86;
 namespace RSM;
 
 public static class GameMethods
@@ -164,8 +165,9 @@ public static class GameMethods
         Gameplay.Update(player);
     }
 
-    public static void Info(Player player)
-    {
+    public static void Info(object obj)
+    {   
+            Player player = (Player)obj;
             IDictionary<Resource, int> storage = player.GetStorage();
             IEnumerable<Building> buildings = player.GetBuildings();
             int index1 = 0;
@@ -243,8 +245,9 @@ public static class GameMethods
         }
     }
     
-    public static void Build(Player player)
+    public static void Build(object obj)
     {
+        Player player = (Player)obj;
         #if !DEBUG
         Console.Clear();
         #endif
@@ -287,8 +290,9 @@ public static class GameMethods
 
 }
 
-    public static void SellResources(Player player)
+    public static void SellResources(object obj)
     {
+        Player player = (Player)obj;
         #if !DEBUG
         Console.Clear();
         #endif
@@ -301,19 +305,24 @@ public static class GameMethods
                 IsSell = true;
             }
         }
+        List<TextLabel> sellList = new List<TextLabel>();
         if(IsSell == true){
-        Console.WriteLine("Succesfully sell ");
+        
+        TextLabel succSellLabel = new TextLabel("succ_sell");
+        sellList.Add(succSellLabel);
         foreach(var res in playerStorage)
         {
             player.RemoveResource(res.Key, res.Value);
             player.AddMoney(res.Key.Price*res.Value);
             if (res.Value != 0){
             if (res.Value != 1 && res.Value != 11 && (res.Value-1)%10!=0){
-            Console.Write(Loc.Dict["sell_res"], res.Value, res.Key.GenName, res.Key.Price*res.Value);
+            TextLabel resLabel = new TextLabel("sell_res", res.Value, res.Key.GenName, res.Key.Price*res.Value);
+            sellList.Add(resLabel);
             }
             else
             {
-                Console.Write(Loc.Dict["sell_res"], res.Value, res.Key.Name, res.Key.Price*res.Value);
+                TextLabel resLabel = new TextLabel("sell_res", res.Value, res.Key.Name, res.Key.Price*res.Value);
+                sellList.Add(resLabel);
             }}
         }
         #if !DEBUG
@@ -321,110 +330,160 @@ public static class GameMethods
         Console.SetCursorPosition(CursorPos.Left-2, CursorPos.Top);
         Console.Write("!");
         #endif
-        Console.WriteLine(Loc.Dict["money_sell_count"], player.Money);
+        TextLabel moneyCount = new TextLabel("money_sell_count", player.Money);
+        sellList.Add(moneyCount);
         }
         else
         {
-            Console.WriteLine(Loc.Dict["not_sell"]);
+            TextLabel notSell = new TextLabel("not_sell");
+            sellList.Add(notSell);
         }
+        Button exit = new Button("exit_button");
+        sellList.Add(exit);
+        TextLabel[] sellArray = sellList.ToArray();
+        UiList<TextLabel> uiList = new UiList<TextLabel>(false, sellArray);
+        uiList.Move(out Button button);
+
     }
 
-    private static void SellChoosedBuilding(Player player, Building build)
+    private static void SellChoosedBuilding(object obj)
     {
+        object[] paramlist = (object[])obj;
+        Player player = (Player)paramlist[0];
+        Building build = (Building)paramlist[1];
         #if !DEBUG
         Console.Clear();
         #endif
         float Price = build.ProduceType.Price*buildFactor*(build.Level*xpMultiply);
         player.RemoveBuilding(build);
         player.AddMoney(Price);
-        Console.WriteLine(Loc.Dict["sell_build"],build.ProduceType.BuildName, build.Name, Price);
-        Console.WriteLine(Loc.Dict["money_sell_count"], player.Money);
+
+        TextLabel bSell = new TextLabel("sell_build", build.ProduceType.BuildName, build.Name, Price);
+        TextLabel moneyCount = new TextLabel("money_sell_coun", player.Money);
+        Button exit = new Button("exit_button");
+
+        UiList<TextLabel> sellOut = new(true, bSell, moneyCount, exit);
+        sellOut.Move(out Button button);
     }
 
-    public static void SellBuilding(Player player)
+    public static void SellBuilding(object obj)
     {
         #if !DEBUG
         Console.Clear();
         #endif
-        IEnumerable<Building> buildingList = player.GetBuildings();
-        int index = 1;
-        Console.WriteLine(Loc.Dict["select_build_sell"]);
+        Player player = (Player)obj;
+        List<Building> buildingList = player.GetBuildings();
+
+        List<TextLabel> buildListForSell = new();
+        TextLabel selectBuild = new("select_build_sell");
+        buildListForSell.Add(selectBuild);
 
         foreach (Building b in buildingList)
         {
-            Console.WriteLine(Loc.Dict["build_in_sell_list"],index, b.ProduceType.BuildName, b.Name, b.Level);
-            Console.WriteLine(Loc.Dict["total_profit"], b.TotalIncome, b.TotalSpending, b.TotalProfit);
-            index++;
+            Action<object, object> action = Confirmation;
+            Button bInSellList = new("build_in_sell_list", action,b.ProduceType.BuildName, b.Name, b.Level, b.TotalIncome, b.TotalSpending, b.TotalProfit);
+            buildListForSell.Add(bInSellList);
         }
-        Console.WriteLine(Loc.Dict["exit_button"], index);
+        Button exit = new("exit_button");
+        buildListForSell.Add(exit);
 
-        string? input = Console.ReadLine();
+        TextLabel[] buildArrayForSell = buildListForSell.ToArray();
 
-        bool parse = Int32.TryParse(input, out int inputInt);
+        UiList<TextLabel> bSellList = new(true, buildArrayForSell);
 
-        if (parse == true)
+        bSellList.Move(out Button button);
+
+        buildListForSell.Remove(selectBuild);
+        buildListForSell.Remove(exit);
+
+        if (button.PlayerAction != null)
         {
-            if(inputInt == index)
-            {
-                return;
-            }else if(inputInt >0 && inputInt < index)
-            {
-                IList<Building> bList = player.GetBuildings();
-                Building b = bList[inputInt-1];
-                Console.WriteLine(Loc.Dict["sure_qu"]);
-                Console.WriteLine(Loc.Dict["yes_no"]);
-                string input2 = Console.ReadLine();
-                switch (input2)
-                {
-                    case "1":
-                        SellChoosedBuilding(player, b);
-                    break;
-                    case "2":
-                        break;
-                    default:
-                        Console.WriteLine(Loc.Dict["wrong_command"]);
-                    break;
-                }
-            }
-        }
-        else
-        {
-            Console.WriteLine(Loc.Dict["wrong_command"]);
+            int findAtIndex = buildListForSell.FindIndex(b=>b.Equals(button));
+            Building build = buildingList[findAtIndex];
+            object[] paramList = {player, build};
+            Action<object> transferedAction = SellChoosedBuilding;
+            button.OnClick(transferedAction, paramList);
         }
 
     }
 
-    public static void Sell(Player player)
+    public static void Confirmation(object obj, object delegat )
     {
-        while(true){
+        TextLabel areyousure = new("sure_qu");
+
+        Action<object> action = (Action<object>)delegat;
+        Button ye = new("yes",action);
+        Button n = new("no");
+
+        UiList<TextLabel> yeOrN = new(false, areyousure, ye,n);
+        yeOrN.Move(out Button button);
+
+        if(button.PlayerAction!= null)
+        {
+            button.OnClick(obj);
+        }
+    }
+
+    public static void Sell(object obj)
+    {
             #if !DEBUG
             Console.Clear();
             #endif
-            Console.WriteLine(Loc.Dict["choose_sell_item"]);
-            Console.WriteLine(Loc.Dict["list_of_items_for_sell"]);
-            string? input1 = Console.ReadLine();
-            bool ExitWhile = false;
-            switch (input1)
+            Player player = (Player)obj;
+            TextLabel chooseItem = new("choose_sell_item");
+            Action<object> SB = SellBuilding;
+            Action<object> SR = SellResources;
+            Button buildItem = new("build_sell", SB);
+            Button resItem = new("res_sell", SR);
+            Button exit = new("exit_button");
+
+            UiList<TextLabel> uiList = new(false, chooseItem, buildItem, resItem, exit);
+            uiList.Move(out Button button);
+
+            if (button.PlayerAction != null)
             {
-                case "1":
-                    SellBuilding(player);
-                break;
-                case "2":
-                    SellResources(player);
-                break;
-                case "3":
-                    ExitWhile = true;
-                break;
-                default:
-                    Console.WriteLine(Loc.Dict["wrong_command"]);
-                break;
-            }
-            if (ExitWhile == true)
-                    {
-                        break;
-                    }
-        }
+                button.OnClick(player);
+            } 
         
+    }
+
+    public static Player ConfirmLoad(object obj)
+    {
+        Player player = null;
+        playerCopy pC = (playerCopy)obj;
+        TextLabel title = new("player_in_load", pC.Name, pC.ID, pC.SaveDate);
+        Func<object, Player> LoadP = SaveAndLoad.Load;
+        Action<object, object> deleteP = Confirmation;
+        Button loadButt = new("load", LoadP);
+        Button deleteButt = new("delete", deleteP);
+        Button returnButt = new("return");
+
+        UiList<TextLabel> uiList = new(false, title, loadButt, deleteButt, returnButt);
+        uiList.Move(out Button button);
+
+        if (button.loadFunc != null)
+        {
+            button.OnClick(pC, out player);
+        }
+        if(button.doubleAct != null)
+        {
+            button.OnClick(pC, DeleteFile);
+        }
+
+        return player;
+    }
+
+    public static void DeleteFile(object obj)
+    {
+        playerCopy pC = (playerCopy)obj;
+
+        List<playerCopy> playerCopies = SaveAndLoad.LoadAllFiles();
+
+        string filePath = String.Format("save_{0}",pC.ID);
+        string dataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        string combinedPath = Path.Combine(dataPath, "RSM", "saves", filePath);
+
+        File.Delete(combinedPath);
     }
 
     public static Player? Load()
@@ -432,82 +491,47 @@ public static class GameMethods
         #if !DEBUG
         Console.Clear();
         #endif
-        
-        while(true){
         IList<playerCopy> loadList = SaveAndLoad.LoadAllFiles();
-
+        List<TextLabel> fileList = new();
         if (loadList.Count != 0){
-            Console.WriteLine(Loc.Dict["choose_load"]);
-            int index = 1;
+            TextLabel chooseText = new("choose_load");
+            fileList.Add(chooseText);
+            Player player = null;
             foreach(playerCopy pC in loadList)
             {
-                Console.WriteLine(Loc.Dict["player_in_load"],index, pC.Name, pC.ID, pC.SaveDate);
-                index++;
+                Func<object, Player> func = ConfirmLoad;
+                Button fileForLoad = new("player_in_load", func, pC.Name, pC.ID, pC.SaveDate);
+               fileList.Add(fileForLoad);
             }
-            Console.WriteLine(Loc.Dict["exit_button"], index);
-            string input = Console.ReadLine();
+            Button exit = new("exit_button");
+            fileList.Add(exit);
 
-            if(Int32.TryParse(input, out int inputInt) && inputInt >0 && inputInt < index+1)
+            TextLabel[] fileArray = fileList.ToArray();
+            fileList.Remove(chooseText);
+            fileList.Remove(exit);
+
+            UiList<TextLabel> uiListForLoad = new(true, fileArray);
+
+            uiListForLoad.Move(out Button button);
+            if (button.loadFunc != null)
             {
-                if(inputInt == index)
-                    {
-                        return null;
-                    }
-                    else
-                    {
-                        Console.WriteLine(Loc.Dict["load_choose"]);
-                        string? loadInput = Console.ReadLine();
-                        switch (loadInput)
-                        {
-                            case "1":
-                                Player p = SaveAndLoad.Load(loadList[inputInt-1]);
-                                List<Building> bList = p.GetBuildings();
-                                if(bList.Count != 0){
-                                    for(int i =0; i<bList.Count; i++)
-                                        {
-                                        bList[i].Owner = p;
-                                        }
-                                    }
-                            return(SaveAndLoad.Load(loadList[inputInt-1]));
-                            case "2":
-                                Console.WriteLine(Loc.Dict["sure_qu"]);
-                                Console.WriteLine(Loc.Dict["yes_no"]);
-                                string? deleteInput = Console.ReadLine();
-                                switch (deleteInput)
-                                {
-                                    case "1":
-                                        string localDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                                        string programPath = Path.Combine(localDataPath, "RSM", "saves");
-                                        string savePath = Path.Combine(programPath, $"save_{loadList[inputInt-1].ID}.json");
-                                        File.Delete(savePath);
-                                    break;
-                                    case "2":
-                                    break;
-                                    default:
-                                    Console.WriteLine(Loc.Dict["wrong_command"]);
-                                    break;
-                                }
-                            break;
-                            case "3":
-                            break;
-                            default:
-                                Console.WriteLine(Loc.Dict["wrong_command"]);
-                            break;
-                        }
-                    }
-            }
-            else
-            {
-                Console.WriteLine(Loc.Dict["wrong_command"]);
-            }}
-        else
+                int findAtIndex = fileList.FindIndex(b=>b.Equals(button));
+                playerCopy pC = loadList[findAtIndex];
+                button.OnClick(pC, out player);
+            } 
+            return player;
+        }else
         {
-            Console.WriteLine(Loc.Dict["save_not_found"]);
-            Console.ReadLine();
+            TextLabel lmao = new("save_not_found");
+            Button lmaoButt = new("exit_button");
+
+            UiList<TextLabel> NoSaves = new(true, lmao, lmaoButt);
+            NoSaves.Move(out Button button);
             return null;
-        }}
+        }
+        }
     }
-    }
+
 
 
 

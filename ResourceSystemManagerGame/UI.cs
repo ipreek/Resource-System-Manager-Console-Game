@@ -21,6 +21,10 @@ public class TextLabel : IRenderable
         foreach(object obj in paramList)
         {   
             sb.AppendFormat(RenderedText, obj);
+        }
+
+        if(paramList.Count > 0)
+        {
             RenderedText = sb.ToString();
         }
         Console.Write(this.RenderedText);
@@ -57,10 +61,23 @@ public class Button :TextLabel, IRenderable
         anonymAction += action;
     }
 
+    public Button(string text, Func<object, Player> action, params object[] listParams) : base(text, listParams)
+    {
+        loadFunc += action;
+    }
+
+    public Button(string text, Action<object, object> action, params object[] listParams) : base(text, listParams)
+    {
+        doubleAct += action;
+    }
+
+
     public Button(string text, params object[] listParams) : base(text,listParams){}
     public Action<object> PlayerAction {get;set;} = null;
     public getPlayer PlayerFunc {get;set;}  = null;
     public Action anonymAction {get;set;} = null;
+    public Func<object, Player> loadFunc {get;set;} = null;
+    public Action<object, object> doubleAct {get;set;} = null;
     public bool IsChoosed{get;set;} = false;
 
     public void Render()
@@ -90,12 +107,35 @@ public class Button :TextLabel, IRenderable
         }
     }
 
+    public void OnClick(object obj, object action)
+    {
+        if (this.IsChoosed)
+        {
+            if (doubleAct != null)
+            {
+                doubleAct(obj, action);
+            }
+        }
+    }
+
     public void OnClick(out Player player)
     {
         player = null;
         if(this.IsChoosed){
         if(PlayerFunc!=null)
             player = PlayerFunc();
+        }
+    }
+
+    public void OnClick(object obj, out Player player)
+    {
+        player = null;
+        if (this.IsChoosed)
+        {
+            if (loadFunc != null)
+            {
+                player = loadFunc(obj);
+            }
         }
     }
 

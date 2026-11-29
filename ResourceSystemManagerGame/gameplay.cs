@@ -72,7 +72,6 @@ public static class Gameplay
 
     public static void Update(Player? player)
     {
-        Thread.Sleep(100);
         #if !DEBUG
         Console.Clear();
         #endif

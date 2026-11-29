@@ -151,8 +151,9 @@ public class SaveAndLoad
         return jsonStrings;
     }
 
-    public static Player? Load(playerCopy pC)
+    public static Player? Load(object obj)
     {
+        playerCopy pC = (playerCopy)obj;
         Dictionary<Resource, int> resDict = new Dictionary<Resource, int>();
         List<Resource> resList = Resource.ResourceList;
         List<Building> buildings = new List<Building>();
