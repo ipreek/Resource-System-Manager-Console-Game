@@ -59,7 +59,7 @@ public static class GameMethods
         Button changeLangButt = new Button("change_lang", changeLang);
         Button exitButt = new Button("exit_button", exit);
 
-        UiList<TextLabel> menuList = new UiList<TextLabel>(true ,name, newGameButt, loadGameButt, changeLangButt, exitButt);
+        UiList<TextLabel> menuList = new UiList<TextLabel>(true, 1,name, newGameButt, loadGameButt, changeLangButt, exitButt);
         menuList.Move(out Button selected);
 
         if(selected.anonymAction!= null)
@@ -103,7 +103,7 @@ public static class GameMethods
         Button exitButt = new Button("exit_button");
         listOfElements.Add(exitButt);
         TextLabel[] arrayOfLang = listOfElements.ToArray();
-        UiList<TextLabel> chooseLang = new UiList<TextLabel>(true, arrayOfLang);
+        UiList<TextLabel> chooseLang = new UiList<TextLabel>(true,1,arrayOfLang);
         List<TextLabel> listOfLang = listOfElements;
         listOfLang.Remove(exitButt);
         listOfLang.Remove(langMenu);
@@ -210,7 +210,7 @@ public static class GameMethods
 
             TextLabel[] ArrayOE = listOfElements.ToArray();
 
-            UiList<TextLabel> uiList = new UiList<TextLabel>(true, ArrayOE);
+            UiList<TextLabel> uiList = new UiList<TextLabel>(true, 1,ArrayOE);
             uiList.Move(out Button exit);
 
             exit.OnClick();
@@ -274,7 +274,7 @@ public static class GameMethods
 
         TextLabel[] arrayOE = listofElements.ToArray();
 
-        UiList<TextLabel> bUiBuy = new UiList<TextLabel>(true, arrayOE);
+        UiList<TextLabel> bUiBuy = new UiList<TextLabel>(true,2,arrayOE);
         bUiBuy.Move(out Button button);
         Resource resType = null;
         float Price = 0F;
@@ -341,7 +341,7 @@ public static class GameMethods
         Button exit = new Button("exit_button");
         sellList.Add(exit);
         TextLabel[] sellArray = sellList.ToArray();
-        UiList<TextLabel> uiList = new UiList<TextLabel>(false, sellArray);
+        UiList<TextLabel> uiList = new UiList<TextLabel>(false, sellArray.Length ,sellArray);
         uiList.Move(out Button button);
 
     }
@@ -362,7 +362,7 @@ public static class GameMethods
         TextLabel moneyCount = new TextLabel("money_sell_coun", player.Money);
         Button exit = new Button("exit_button");
 
-        UiList<TextLabel> sellOut = new(true, bSell, moneyCount, exit);
+        UiList<TextLabel> sellOut = new(true, 1,bSell, moneyCount, exit);
         sellOut.Move(out Button button);
     }
 
@@ -389,7 +389,7 @@ public static class GameMethods
 
         TextLabel[] buildArrayForSell = buildListForSell.ToArray();
 
-        UiList<TextLabel> bSellList = new(true, buildArrayForSell);
+        UiList<TextLabel> bSellList = new(true, 1,buildArrayForSell);
 
         bSellList.Move(out Button button);
 
@@ -415,7 +415,7 @@ public static class GameMethods
         Button ye = new("yes",action);
         Button n = new("no");
 
-        UiList<TextLabel> yeOrN = new(false, areyousure, ye,n);
+        UiList<TextLabel> yeOrN = new(false, 2,areyousure, ye,n);
         yeOrN.Move(out Button button);
 
         if(button.PlayerAction!= null)
@@ -437,7 +437,7 @@ public static class GameMethods
             Button resItem = new("res_sell", SR);
             Button exit = new("exit_button");
 
-            UiList<TextLabel> uiList = new(false, chooseItem, buildItem, resItem, exit);
+            UiList<TextLabel> uiList = new(false, 3,chooseItem, buildItem, resItem, exit);
             uiList.Move(out Button button);
 
             if (button.PlayerAction != null)
@@ -458,7 +458,7 @@ public static class GameMethods
         Button deleteButt = new("delete", deleteP);
         Button returnButt = new("return");
 
-        UiList<TextLabel> uiList = new(false, title, loadButt, deleteButt, returnButt);
+        UiList<TextLabel> uiList = new(false, 3,title, loadButt, deleteButt, returnButt);
         uiList.Move(out Button button);
 
         if (button.loadFunc != null)
@@ -510,7 +510,7 @@ public static class GameMethods
             fileList.Remove(chooseText);
             fileList.Remove(exit);
 
-            UiList<TextLabel> uiListForLoad = new(true, fileArray);
+            UiList<TextLabel> uiListForLoad = new(true, 1,fileArray);
 
             uiListForLoad.Move(out Button button);
             if (button.loadFunc != null)
@@ -525,7 +525,7 @@ public static class GameMethods
             TextLabel lmao = new("save_not_found");
             Button lmaoButt = new("exit_button");
 
-            UiList<TextLabel> NoSaves = new(true, lmao, lmaoButt);
+            UiList<TextLabel> NoSaves = new(true, 1,lmao, lmaoButt);
             NoSaves.Move(out Button button);
             return null;
         }

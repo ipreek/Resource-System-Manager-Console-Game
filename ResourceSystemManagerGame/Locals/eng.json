@@ -1,6 +1,5 @@
 {
     "title": "English",
-    "select_command": "Enter a command>>",
     "start_menu": "New game",
     "load_game": "Load game",
     "change_lang": "Change language",
@@ -26,7 +25,7 @@
     "money_ammount": "You have {0:F2} Money",
     "select_build": "Enter number of building you wanna buy: ",
     "exit_button": "Exit",
-    "build_in_buy_list": "{0}: {1:F2} ",
+    "build_in_buy_list": "{0}: {1:F2}",
     "wrong_command": "Wrong Command! Try again.",
     "succ_sell": "Succesfully sell ",
     "gen_Coal": "Coal",
@@ -49,7 +48,6 @@
     "choose_load": "Choose file for loading:",
     "player_in_load": "{0} ID: {1} - {2}",
     "save_not_found": "Save files not found:(",
-    "gameplay_menu": "1.Build 2.Work 3.Info\n4.Sell 5.Save 6.Menu",
     "level_reach": "You reached {0} level!",
     "empty_name": "Wrong entity name! Name was empty or contains only spaces.",
     "succ_save": "Succesfully saved!",
@@ -65,5 +63,10 @@
     "not_sell": "Nothing to sell:(",
     "game_title": "Resource System Manager - console edition\n\t\t{0}",
     "res_list": "{0}: {1}",
-    "title_ph": "{0}"
+    "title_ph": "{0}",
+    "build" : "Build",
+    "work": "Work",
+    "info": "Info",
+    "sell": "Sell",
+    "save": "Save"
 }

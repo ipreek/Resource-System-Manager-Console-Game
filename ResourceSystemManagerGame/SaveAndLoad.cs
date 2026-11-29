@@ -41,8 +41,9 @@ public class SaveAndLoad
 
     static object SaveLock = new object();
     
-    public static void Save(Player p)
+    public static void Save(object obj)
     {
+        Player p = (Player)obj;
         List<BuildCopy> buildListCopy = new List<BuildCopy>();
         List<ResCopy> ResCopyList_local = new List<ResCopy>();
         List<Resource> ResList = Resource.ResourceList;

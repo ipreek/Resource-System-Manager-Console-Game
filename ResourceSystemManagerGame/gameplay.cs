@@ -1,5 +1,6 @@
 using System;
 using System.Threading;
+using System.Threading.Tasks.Dataflow;
 
 namespace RSM;
 
@@ -64,8 +65,9 @@ public static class Gameplay
             Update(player);
         }catch(Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                Console.WriteLine("{0}\n{1}",ex.Message, ex.StackTrace);
                 Console.WriteLine("Thread terminated!");
+                Console.ReadLine();
             }
         }}
     }
@@ -75,84 +77,45 @@ public static class Gameplay
         #if !DEBUG
         Console.Clear();
         #endif
-        while (ProgramIsRunning == true)
-        {
-            Console.WriteLine(Loc.Dict["select_command"]);
-            Console.WriteLine(Loc.Dict["gameplay_menu"]);
-            string value = Console.ReadLine();
-            switch (value)
-            {
-                case "1":
-                    GameMethods.Build(player);
-                break;
-                case "2":
-                #if !DEBUG
-                Console.Clear();
-                #endif
-                    player?.Work();
-                break;
-                case "3":
-                bool InfoIsOpen = true;
-                while(InfoIsOpen){
-                    #if !DEBUG
-                    Console.Clear();
-                    #endif
-                    GameMethods.Info(player);
+        while(ProgramIsRunning==true){
+        Action<object> bAct = GameMethods.Build;
+        Action wAct = player.Work;
+        Action<object> iAct = GameMethods.Info;
+        Action<object> sAct = GameMethods.Sell;
+        Action<object> svAct = SaveAndLoad.Save;
+        Action eAct = ToMenu;
 
-                    Thread.Sleep(500);
-                        if (Console.KeyAvailable)
-                        {
-                            var key = Console.ReadKey(true);
-                            if (key.Key == ConsoleKey.Enter)
-                            {
-                                InfoIsOpen = false;
-                                #if !DEBUG
-                                Console.Clear();
-                                #endif
-                                break;
-                            }
-                        }
-                }
-                    break;
-                case "4":
-                #if !DEBUG
-                Console.Clear();
-                #endif
-                    GameMethods.Sell(player);
-                break;
-                case "5":
-                #if !DEBUG
-                Console.Clear();
-                #endif
-                try{
-                 SaveAndLoad.Save(player);}catch (Exception ex)
-                    {
-                        Console.WriteLine(ex.Message);
-                    }
-                break;
-                case "6":
-                #if !DEBUG
+        Button bButt = new("build", bAct);
+        Button wButt = new("work", wAct);
+        Button iButt = new("info", iAct);
+        Button sButt = new("sell", sAct);
+        Button svButt = new("save", svAct);
+        Button exit = new("exit_button", eAct);
+
+        UiList<TextLabel> ui = new(false,3,bButt, wButt, iButt, sButt, svButt, exit);
+        ui.Move(out Button button);
+            if (button.anonymAction != null)
+            {
+                button.OnClick();
+               
+            }
+            if (button.PlayerAction != null)
+            {
+                button.OnClick(player);
+            }
+            
+            }
+    }
+
+    public static void ToMenu()
+    {
+        #if !DEBUG
                 Console.Clear();
                 #endif
                 producingThread.Interrupt();
                 threads.ThreadIsRunning = false;
                 producingThread.Join();
                 Start();
-                break;
-                case "MONEY":
-                player.AddMoney(1000000000);
-                break;
-                case "PRODUCE":
-                    foreach(var b in player.GetBuildings())
-                    {
-                        b.Produce(player);
-                    }
-                break;
-                default:
-                    Console.WriteLine("Wrong command! Try again.");
-                break;
-            }
-        }
     }
 
     public static void Exit()

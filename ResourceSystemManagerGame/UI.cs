@@ -18,10 +18,8 @@ public class TextLabel : IRenderable
     public void Render()
     {
         StringBuilder sb = new StringBuilder();
-        foreach(object obj in paramList)
-        {   
-            sb.AppendFormat(RenderedText, obj);
-        }
+
+        sb.AppendFormat(RenderedText, paramList.ToArray());
 
         if(paramList.Count > 0)
         {
@@ -92,7 +90,7 @@ public class Button :TextLabel, IRenderable
     public void Choose()
     {
         this.IsChoosed = true;
-        this.RenderedText = String.Format("> {0}", this.Text);
+        this.RenderedText = String.Format(">{0}", this.Text);
     }
     public void UnChoose()
     {
@@ -151,25 +149,26 @@ public class Button :TextLabel, IRenderable
 
 public class UiList<T>
 {
-    public static int LengthOfUiDimension;
     public T UiElement {get;set;}
     private List<List<TextLabel>> Dimensions {get;set;} = new List<List<TextLabel>>();
 
-    public UiList(bool verticalRender, params TextLabel[] uiElements)
+    public UiList(bool verticalRender,int LengthOfUiDimension ,params TextLabel[] uiElements)
     {
         int index = 0;
         int dims = 0;
         int paramLength = uiElements.Count();
+
         int dimAmmount = 0;
         if (verticalRender == false){
             dimAmmount = paramLength/LengthOfUiDimension;
         }
         else
         {
-            dimAmmount = paramLength-1;
+            dimAmmount = paramLength;
         }
+        dimAmmount++;
 
-        for (int i = 0; i<=dimAmmount; i++){
+        for (int i = 0; i<dimAmmount; i++){
             List<TextLabel> localList = new List<TextLabel>();
             this.Dimensions.Add(localList);
         }
@@ -233,7 +232,7 @@ public class UiList<T>
             foreach(TextLabel tl in list)
             {   if(tl is Button){
                 sum++;
-                string newText = $"{sum}.{tl.Text} ";
+                string newText = $"{sum}.{tl.Text}  ";
                 if ((tl as Button).IsChoosed == false){
                 tl.RenderedText = newText;}
                 tl.Render();
