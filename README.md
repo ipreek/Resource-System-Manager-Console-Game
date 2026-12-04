@@ -1,7 +1,7 @@
 ## Resource-System-Manager-Console-Game
     Simple game about managing resources and buying factories, that helps you to do the work.
 
-    Use console command to control in-game actions. Press key on keyboard => press enter.
+    Select action from displayed actions via arrows => click <Enter>.
     - Work for money.
     - Buy buildings to produce resources.
     - Sell resources to make more money.
