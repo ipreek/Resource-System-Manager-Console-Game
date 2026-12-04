@@ -135,11 +135,22 @@ public class Button :TextLabel, IRenderable
     }
 }
 
+public static class Ui
+{
+    private static int _SpeedOfUpdate{get;set;}
+
+    public static int SpeedOfUpdate {
+        set{
+        _SpeedOfUpdate=1000/value;}
+        get{return _SpeedOfUpdate;}
+        }
+}
+
 public class UiList<T>
 {
+    private static int _SpeedOfUpdate {get;set;} = Ui.SpeedOfUpdate;
     public T UiElement {get;set;}
     private List<List<TextLabel>> Dimensions {get;set;} = new List<List<TextLabel>>();
-
     public UiList(int LengthOfUiDimension ,params TextLabel[] uiElements)
     {
         int index = 0;
@@ -335,7 +346,7 @@ public class UiList<T>
                 break;
             }
             }
-            Thread.Sleep(50);
+            Thread.Sleep(_SpeedOfUpdate);
         }
     }
 
