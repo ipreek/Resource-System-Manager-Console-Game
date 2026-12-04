@@ -19,7 +19,7 @@
     "build_Energy": "Energy Plant",
     "build_Food": "Food Manufactory",
     "building_list": "List of building:",
-    "build_in_list": "{0}: \"{1}\", Level: {2}({3}/{4}), Resource type: {5}",
+    "build_in_list": "{0}.{1}: \"{2}\", Level: {3}({4}/{5}), Resource type: {6}",
     "consumed_res": "\n\tConsumed resource: {0}",
     "build_new_name": "Enter name for your building: ",
     "money_ammount": "You have {0:F2} Money",

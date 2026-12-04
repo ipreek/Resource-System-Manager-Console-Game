@@ -78,7 +78,7 @@ public class Button :TextLabel, IRenderable
     public void Choose()
     {
         this.IsChoosed = true;
-        this.RenderedText = String.Format(">{0}", this.Text);
+        this.RenderedText = String.Format(">{0}  ", this.Text);
     }
     public void UnChoose()
     {
