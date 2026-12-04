@@ -10,5 +10,5 @@
     "EntityLvlPow": "1,2",
     "BuildingSpendAmmount": "20",
     "BuildingNeededSecs": "30",
-    "UpdateHz": "120"
+    "UpdateHz": "240"
 }
