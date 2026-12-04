@@ -32,10 +32,7 @@ public class TextLabel : IRenderable
     public TextLabel(string locDict, params object[] parametrs)
     {
         string getloc = Loc.Dict[locDict];
-        foreach(object obj in parametrs)
-        {
-            paramList.Add(obj);
-        }
+        paramList = parametrs.ToList();
         this.Text = getloc;
         RenderedText = Text;
     }
@@ -77,15 +74,6 @@ public class Button :TextLabel, IRenderable
     public Func<object, Player> loadFunc {get;set;} = null;
     public Action<object, object> doubleAct {get;set;} = null;
     public bool IsChoosed{get;set;} = false;
-
-    public void Render()
-    {
-        foreach(object obj in this.paramList)
-        {
-            RenderedText += String.Format(", {0}", obj);
-        }
-        Console.Write(this.RenderedText);
-    }
 
     public void Choose()
     {
@@ -152,21 +140,36 @@ public class UiList<T>
     public T UiElement {get;set;}
     private List<List<TextLabel>> Dimensions {get;set;} = new List<List<TextLabel>>();
 
-    public UiList(bool verticalRender,int LengthOfUiDimension ,params TextLabel[] uiElements)
+    public UiList(int LengthOfUiDimension ,params TextLabel[] uiElements)
     {
         int index = 0;
         int dims = 0;
-        int paramLength = uiElements.Count();
 
-        int dimAmmount = 0;
-        if (verticalRender == false){
-            dimAmmount = paramLength/LengthOfUiDimension;
-        }
-        else
+        float dimAmmountF = 1F;
+        int dimAmmount = 1;
+        List<TextLabel> listOfButtonsOnly = new();
+
+        foreach(TextLabel tl in uiElements)
         {
-            dimAmmount = paramLength;
+            if(tl is Button)
+            {
+                listOfButtonsOnly.Add(tl);
+            }
         }
-        dimAmmount++;
+        float paramLength = listOfButtonsOnly.Count();
+
+        dimAmmountF += paramLength/LengthOfUiDimension;
+
+        int x = (int)dimAmmountF;
+        float frac = dimAmmountF-x;
+
+        if (frac > 0)
+        {
+            dimAmmountF++;
+        }
+
+        dimAmmount = (int)dimAmmountF;
+        
 
         for (int i = 0; i<dimAmmount; i++){
             List<TextLabel> localList = new List<TextLabel>();
@@ -182,13 +185,16 @@ public class UiList<T>
             if (index % LengthOfUiDimension != 0)
             {
                 this.Dimensions[dims].Add(element);
+                index++;
+                
             }
             else
             {
                 dims++;
                 this.Dimensions[dims].Add(element);
+                index++;
             }
-            if(verticalRender==false){index++;}
+
             }
         }
             int currentLeng = Dimensions[0].Count;
@@ -320,6 +326,7 @@ public class UiList<T>
                 break; 
             }
             lastButton?.UnChoose();
+            
             MovingPointer.SelectButton(Dimensions, ref selectedButton);
             selectedButton?.Choose();
             lastButton = (selectedButton != null) ? selectedButton : null;

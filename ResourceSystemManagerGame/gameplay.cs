@@ -92,7 +92,7 @@ public static class Gameplay
         Button svButt = new("save", svAct);
         Button exit = new("exit_button", eAct);
 
-        UiList<TextLabel> ui = new(false,3,bButt, wButt, iButt, sButt, svButt, exit);
+        UiList<TextLabel> ui = new(3,bButt, wButt, iButt, sButt, svButt, exit);
         ui.Move(out Button button);
             if (button.anonymAction != null)
             {

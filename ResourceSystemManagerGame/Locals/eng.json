@@ -25,7 +25,7 @@
     "money_ammount": "You have {0:F2} Money",
     "select_build": "Enter number of building you wanna buy: ",
     "exit_button": "Exit",
-    "build_in_buy_list": "{0}: {1:F2}",
+    "build_in_buy_list": "{0}: {1:F2} ",
     "wrong_command": "Wrong Command! Try again.",
     "succ_sell": "Succesfully sell ",
     "gen_Coal": "Coal",
