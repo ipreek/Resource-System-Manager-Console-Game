@@ -1,5 +1,6 @@
 {
     "title": "English",
+    "version": "1.2",
     "start_menu": "New game",
     "load_game": "Load game",
     "change_lang": "Change language",
@@ -23,7 +24,7 @@
     "consumed_res": "\n\tConsumed resource: {0}",
     "build_new_name": "Enter name for your building: ",
     "money_ammount": "You have {0:F2} Money",
-    "select_build": "Enter number of building you wanna buy: ",
+    "select_build": "Select building you want to buy: ",
     "exit_button": "Exit",
     "build_in_buy_list": "{0}: {1:F2} ",
     "wrong_command": "Wrong Command! Try again.",
