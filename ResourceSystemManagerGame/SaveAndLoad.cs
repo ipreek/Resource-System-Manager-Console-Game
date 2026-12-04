@@ -108,6 +108,10 @@ public class SaveAndLoad
                     File.WriteAllText(tempPath, jsonText);
 
                     File.Move(tempPath, filePath);
+                    TextLabel succ = new("succ_save");
+                    Button exit = new("exit_button");
+                    UiList<TextLabel> ui = new UiList<TextLabel>(1, succ, exit);
+                    ui.Move(out Button b);
                     Console.WriteLine(Loc.Dict["succ_save"]);
                     break;
                 }catch (IOException ex)

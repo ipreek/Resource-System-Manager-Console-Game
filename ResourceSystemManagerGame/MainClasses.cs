@@ -47,9 +47,9 @@ public abstract class Entity
         return (int)((Math.Pow(lvl, lvlPow))*100);
     }
 
-    public void LevelUp(int addXp)
+    public void LevelUp(int addXp, out bool isPlayer)
     {   
-
+        isPlayer = false;
         if (addXp>0){
             int CurrentCap = xpCap(this.Level);
             this.Expirience += addXp; 
@@ -58,7 +58,7 @@ public abstract class Entity
                 this.Expirience -= CurrentCap;
                 this.Level++;
                 if (this is Player){
-                Console.WriteLine(Loc.Dict["level_reach"], this.Level);}
+                    isPlayer = true;}
                 CurrentCap = xpCap(this.Level);
             }
         }

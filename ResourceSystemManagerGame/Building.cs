@@ -80,7 +80,7 @@ public class Building : Entity
         CalculateSpend(player, returnType, ammount, out var ammountSpend, out var moneySpend, out var SpendResource);
         try{
             player.RemoveMoney(moneySpend);
-            this.LevelUp((int)(ammount*returnType.Factor*xpMultiply));
+            this.LevelUp((int)(ammount*returnType.Factor*xpMultiply), out bool AlwaysFalse);
             player.AddResource(returnType, ammount);
             
             if (SpendResource != null)

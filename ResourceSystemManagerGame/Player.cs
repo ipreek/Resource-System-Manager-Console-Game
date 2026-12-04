@@ -125,10 +125,25 @@ public class Player : Entity
         int Level = this.Level;
         float Payment = (Level*GameMethods.spendMultiply)*GameMethods.cashAmount;
         int Xp = defaultXp;
-        this.LevelUp(Xp);
+        this.LevelUp(Xp, out bool Up);
         this.AddMoney(Payment);
-        Console.WriteLine(Loc.Dict["earn_money"], Payment);
-        Console.WriteLine(Loc.Dict["gain_exp"], Xp);
+        List<TextLabel> list = new();
+        if (Up)
+        {
+            TextLabel levelup = new("level_reach",this.Level);
+            list.Add(levelup);
+        }
+        TextLabel money = new("earn_money", Payment);
+        TextLabel xp = new("gain_exp", Xp);
+        Button exit = new("exit_button");
+        list.Add(money);
+        list.Add(xp);
+        list.Add(exit);
+        TextLabel[] uiArray = list.ToArray();
+
+        UiList<TextLabel> ui = new(1, uiArray);
+        ui.Move(out Button but);
+        
         GameMethods.Waiting(this);
     }
 
