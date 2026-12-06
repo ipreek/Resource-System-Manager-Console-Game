@@ -1,5 +1,5 @@
 {
-    "Version": "1.2.1 build 041205",
+    "Version": "1.2.1 build 061201",
     "update": "true",
     "DefaultPlayerXP": "10",
     "AmmountMultiply": "100",
@@ -10,5 +10,6 @@
     "EntityLvlPow": "1,2",
     "BuildingSpendAmmount": "20",
     "BuildingNeededSecs": "30",
-    "UpdateHz": "240"
+    "UpdateHz": "240",
+    "NeededSecsForRes": "10"
 }

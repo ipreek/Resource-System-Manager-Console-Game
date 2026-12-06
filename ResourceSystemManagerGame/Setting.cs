@@ -33,7 +33,8 @@ public static class Setting
     private static int BuildingSpendAmmount {get;set;}
     private static int BuildingNeededSecs {get;set;}
     private static string Version {get;set;}
-    public static int Hz{get;set;}
+    private static int Hz{get;set;}
+    private static int NeededSecsForRes{get;set;}
 
     public static Dictionary<string, string> listOfConfig {get;set;} = new Dictionary<string, string>();
     public static List<ResourceConfig> resListOfConfig {get;set;} = new List<ResourceConfig>();
@@ -57,6 +58,7 @@ public static class Setting
         BuildingSpendAmmount = Int32.Parse(listOfConfig["BuildingSpendAmmount"]);
         BuildingNeededSecs = Int32.Parse(listOfConfig["BuildingNeededSecs"]);
         Hz = Int32.Parse(listOfConfig["UpdateHz"]);
+        NeededSecsForRes = Int32.Parse(listOfConfig["NeededSecsForRes"]);
 
         GameMethods.ammountMultiply = AmmountMultiply;
         GameMethods.buildFactor = BuildFactor;
@@ -69,6 +71,7 @@ public static class Setting
         Building.neededSeconds = BuildingNeededSecs;
         Building.spendAmmount = BuildingSpendAmmount;
         Ui.SpeedOfUpdate = Hz;
+        threads.neededSecsForRes = NeededSecsForRes;
     }
 
     public static void GetResources()

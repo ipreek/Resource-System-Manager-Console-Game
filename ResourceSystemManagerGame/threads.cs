@@ -9,6 +9,7 @@ namespace RSM;
 public static class threads
 {
     public static bool ThreadIsRunning;
+    public static int neededSecsForRes;
     private static int lastedSecs = 0;
     static readonly Object _lock = new object();
     
@@ -24,7 +25,7 @@ public static class threads
     public static void calculateProducePrice()
     {
         lastedSecs++;
-        if(lastedSecs >= 10){
+        if(lastedSecs >= neededSecsForRes){
         IList<Resource> getRess = Resource.ResourceList;
         foreach(var res in getRess)
         {
