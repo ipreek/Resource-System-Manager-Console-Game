@@ -532,7 +532,7 @@ public static class GameMethods
 
         List<playerCopy> playerCopies = SaveAndLoad.LoadAllFiles();
 
-        string filePath = String.Format("save_{0}",pC.ID);
+        string filePath = String.Format("save_{0}.json",pC.ID);
         string dataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         string combinedPath = Path.Combine(dataPath, "RSM", "saves", filePath);
 

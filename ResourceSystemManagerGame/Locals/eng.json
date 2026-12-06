@@ -74,7 +74,7 @@
     "log_0": "11/11/2026:   1.0\n-Added menu\n-Added save and load\n-Added working\n-Added buying\n-Added selling\n-Added info display",
     "log_1": "20/11/2026:   1.1\n-Added Localisation support\n-Change saving algorithm\n-Added russian localisation",
     "log_2": "05/12/2026:   1.2\n-Changed UI system\n-Added config file\n-Added method on start for creating setting files",
-    "log_3": "06/12/2026:   1.2.1\n-Changed display in working, selling and load menu\n-Added update logs\n-Fixed bug when resources and buildings don't translate to other languages\n-Added saving of started language for selected by player",
+    "log_3": "06/12/2026:   1.2.1\n-Changed display in working, selling and load menu\n-Added update logs\n-Fixed bug when resources and buildings don't translate to other languages\n-Added saving of started language for selected by player\n-Fixed bug where save file cannot be deleted",
     "next": ">>",
     "prev": "<<"
 }
