@@ -53,13 +53,15 @@ public static class GameMethods
         getPlayer newGame = NewGame;
         getPlayer loadGame = Load;
         Action changeLang = ChangeLang;
+        Action logAc = UpdateLog;
         Action exit = Gameplay.Exit;
         Button newGameButt = new Button("start_menu", newGame);
         Button loadGameButt = new Button("load_game", loadGame);
         Button changeLangButt = new Button("change_lang", changeLang);
+        Button logB = new Button("log_button", logAc);
         Button exitButt = new Button("exit_button", exit);
 
-        UiList<TextLabel> menuList = new UiList<TextLabel>(1,name, newGameButt, loadGameButt, changeLangButt, exitButt);
+        UiList<TextLabel> menuList = new UiList<TextLabel>(1,name, newGameButt, loadGameButt, changeLangButt, logB, exitButt);
         menuList.Move(out Button selected);
 
         if(selected.anonymAction!= null)
@@ -76,6 +78,61 @@ public static class GameMethods
         return null;
         }
 
+    public static void UpdateLog()
+    {
+        List<TextLabel> listOfLog = new();
+        List<UiList<TextLabel>> LogList = new();
+        int index = 0;
+
+        foreach(var str in Loc.Dict)
+        {
+            if(str.Key == $"log_{index}")
+            {
+                TextLabel tl = new(str.Key);
+                listOfLog.Add(tl);
+                Action<object, object> nexAct = ChangeLog;
+                Button nextB = new("next", nexAct);
+                Button prevB = new("prev", nexAct);
+                Button exitB = new("exit_button");
+                UiList<TextLabel> ui = new(2 ,tl, prevB, nextB, exitB);
+                LogList.Add(ui);
+                index++;
+            }
+        }
+
+        int i = 0;
+       
+
+            while(true){
+                
+            LogList[i].Move(out Button butt);
+
+            if (butt.Text == Loc.Dict["next"]&&i<LogList.Count-1)
+            {
+                    i++;
+            }else if (butt.Text == Loc.Dict["next"] && i == LogList.Count - 1)
+            {
+                    i=0;
+            }else if (butt.Text == Loc.Dict["prev"] && i != 0)
+            {
+                    i--;
+            }else if(butt.Text == Loc.Dict["prev"] && i == 0)
+            {
+                    i=LogList.Count-1;
+            }else if(butt.Text == Loc.Dict["exit_button"])
+            {
+                break;
+            }
+
+            }
+    }
+
+    public static void ChangeLog(object Next, object index)
+    { 
+        bool next = (bool)Next;
+        int Index = (int)index;
+        
+    }
     public static void ChangeLang()
     {
         TextLabel langMenu = new TextLabel("choose_lang");

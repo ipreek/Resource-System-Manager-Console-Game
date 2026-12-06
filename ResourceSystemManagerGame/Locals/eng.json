@@ -69,5 +69,11 @@
     "work": "Work",
     "info": "Info",
     "sell": "Sell",
-    "save": "Save"
+    "save": "Save",
+    "log_button": "Update log",
+    "log_0": "a",
+    "log_1": "b",
+    "log_2": "c",
+    "next": ">>",
+    "prev": "<<"
 }
