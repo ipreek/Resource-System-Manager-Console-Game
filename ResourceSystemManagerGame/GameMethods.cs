@@ -90,9 +90,8 @@ public static class GameMethods
             {
                 TextLabel tl = new(str.Key);
                 listOfLog.Add(tl);
-                Action<object, object> nexAct = ChangeLog;
-                Button nextB = new("next", nexAct);
-                Button prevB = new("prev", nexAct);
+                Button nextB = new("next");
+                Button prevB = new("prev");
                 Button exitB = new("exit_button");
                 UiList<TextLabel> ui = new(2 ,tl, prevB, nextB, exitB);
                 LogList.Add(ui);
@@ -127,12 +126,6 @@ public static class GameMethods
             }
     }
 
-    public static void ChangeLog(object Next, object index)
-    { 
-        bool next = (bool)Next;
-        int Index = (int)index;
-        
-    }
     public static void ChangeLang()
     {
         TextLabel langMenu = new TextLabel("choose_lang");

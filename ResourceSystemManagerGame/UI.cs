@@ -272,7 +272,7 @@ public class UiList<T>
         bool breakTheCycle = false;
 
         try{
-        MovingPointer.SelectButton(Dimensions, ref selectedButton);
+        MovingPointer.SelectButton(Dimensions, ref selectedButton, ref lastButton);
         }
         catch
         {
@@ -338,7 +338,7 @@ public class UiList<T>
             }
             lastButton?.UnChoose();
             
-            MovingPointer.SelectButton(Dimensions, ref selectedButton);
+            MovingPointer.SelectButton(Dimensions, ref selectedButton, ref lastButton);
             selectedButton?.Choose();
             lastButton = (selectedButton != null) ? selectedButton : null;
             if(breakTheCycle == true)
@@ -356,7 +356,6 @@ public class Pointer
 {
     public int Y {get;set;}
     public int X {get;set;}
-
     public Button SelectedButton {get;set;}
 
     public Pointer()
@@ -365,11 +364,19 @@ public class Pointer
         this.X=0;
     }
 
-    public void SelectButton(IList<List<TextLabel>> list, ref Button element)
+    public void SelectButton(IList<List<TextLabel>> list, ref Button element, ref Button lastB)
     {
+        try{
         SelectedButton = (Button)list[Y][X];
         SelectedButton.Choose();
         element = SelectedButton;
+        }
+        catch
+        {
+            SelectedButton = lastB;
+            SelectedButton.Choose();
+            element = SelectedButton;
+        }
     }
 }
 
