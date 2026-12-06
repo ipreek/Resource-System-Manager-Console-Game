@@ -76,7 +76,6 @@ public class Resource
     private string buildName;
     private string genName;
     private string id;
-    private static List<Resource> _resourceList = new List<Resource>();
 
     public Resource(string Name, float Factor, float Price, bool IsProducable, List<string> IDProducedFrom, string BuildName, string Gen_name, string ID)
     {
@@ -86,7 +85,7 @@ public class Resource
         {
             foreach(string producedId in IDProducedFrom){
             List<Resource> resType = new List<Resource>();
-            foreach(Resource res in _resourceList)
+            foreach(Resource res in ResourceList)
             {
                 if (res.ID == producedId)
                 {
@@ -103,9 +102,9 @@ public class Resource
 
             resourceProducedFrom = resType;
         }}
-        _resourceList.Add(this);
+        ResourceList.Add(this);
     }
-    public static List<Resource> ResourceList => _resourceList;
+    public static List<Resource> ResourceList {get;set;} = new();
     public string ID{get{return id;}}
     public float Price{get{return price;}set{price=value;}}
     public float Factor{get{return factor;}}

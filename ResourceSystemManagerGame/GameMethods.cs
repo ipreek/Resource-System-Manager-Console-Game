@@ -172,6 +172,7 @@ public static class GameMethods
             fileName = fileName.Replace(".json", "");
             button.PlayerAction(fileName);
         }
+                Setting.GetResources();
                 return;
     }
 

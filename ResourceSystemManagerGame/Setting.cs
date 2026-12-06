@@ -75,7 +75,8 @@ public static class Setting
     }
 
     public static void GetResources()
-    {
+    {   
+        Resource.ResourceList.Clear();
         string localData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         string combinedPath = Path.Combine(localData, "RSM", "Data", "Settings");
         string filePath = Path.Combine(combinedPath, "resources.json");
