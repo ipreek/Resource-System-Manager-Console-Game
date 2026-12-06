@@ -71,9 +71,10 @@
     "sell": "Sell",
     "save": "Save",
     "log_button": "Update log",
-    "log_0": "a",
-    "log_1": "b",
-    "log_2": "c",
+    "log_0": "11/11/2026:   1.0\n-Added menu\n-Added save and load\n-Added working\n-Added buying\n-Added selling\n-Added info display",
+    "log_1": "20/11/2026:   1.1\n-Added Localisation support\n-Change saving algorithm\n-Added russian localisation",
+    "log_2": "05/12/2026:   1.2\n-Changed UI system\n-Added config file\n-Added method on start for creating setting files",
+    "log_3": "06/12/2026:   1.2.1\n-Changed display in working, selling and load menu\n-Added update logs",
     "next": ">>",
     "prev": "<<"
 }
