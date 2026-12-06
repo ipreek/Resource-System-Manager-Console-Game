@@ -1,5 +1,5 @@
 {
-    "Version": "1.2.1 build 061205",
+    "Version": "1.2.1 build 061206",
     "update": "true",
     "DefaultPlayerXP": "10",
     "AmmountMultiply": "100",
@@ -11,5 +11,6 @@
     "BuildingSpendAmmount": "20",
     "BuildingNeededSecs": "30",
     "UpdateHz": "240",
-    "NeededSecsForRes": "10"
+    "NeededSecsForRes": "10",
+    "startLang": "eng"
 }
