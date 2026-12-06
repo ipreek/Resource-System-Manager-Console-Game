@@ -311,7 +311,7 @@ public static class GameMethods
         List<Resource> resEnum = Resource.ResourceList;
         foreach(Resource res in resEnum)
         {
-           Action<object> action = BuyBuilding;
+           Action<object> action = BuySelectedBuilding;
            object price = res.Price*buildFactor;
            Button bInBuyList = new Button("build_in_buy_list", action,res.BuildName, price);
            listofElements.Add(bInBuyList);
@@ -342,6 +342,51 @@ public static class GameMethods
         }
 
 }
+
+public static void BuySelectedBuilding(object obj)
+    {
+        object[] listOFBParams = (object[])obj;
+
+        Player player = (Player)listOFBParams[0];
+        Resource resType = (Resource)listOFBParams[1];
+        float Price = (float)listOFBParams[2];
+        List<TextLabel> ui = new();
+
+        TextLabel title = new("build_params", resType.BuildName, Price, resType.Name, resType.Factor);
+        ui.Add(title);
+        if(resType.IsProducable == true)
+        { 
+            TextLabel producedfromTitle = new("build_produced_params");
+            ui.Add(producedfromTitle);
+            foreach(Resource product in resType.ResourceProducedFrom)
+            {
+                TextLabel param0 = new("res_produced_params", product.Name, product.Factor);
+                ui.Add(param0);
+            }
+        }
+
+        Action<object,object> conf = Confirmation;
+        Action<object> act = Build;
+        Button confB = new("build", conf);
+        Button exitB = new("exit_button", act);
+
+        ui.Add(confB);
+        ui.Add(exitB);
+
+        UiList<TextLabel> uiList = new(1, ui.ToArray());
+        uiList.Move(out Button b);
+
+        if (b.doubleAct != null)
+        {
+            Action<object> transAct = BuyBuilding;
+            object[] paramlist = {player, resType, Price};
+            b.OnClick(paramlist, transAct);
+        }
+        if (b.PlayerAction != null)
+        {
+            b.OnClick(player);
+        }
+    }
 
     public static void SellResources(object obj)
     {

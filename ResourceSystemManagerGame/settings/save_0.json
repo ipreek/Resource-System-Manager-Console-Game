@@ -1,0 +1,25 @@
+{
+  "SaveDate": "2026-12-06T14:42:59.9380276Z",
+  "ID": "0",
+  "Name": "Default",
+  "Level": 1,
+  "XP": 0,
+  "Money": 0,
+  "BuildingList": [],
+  "ResourceList": {
+    "coal": 0,
+    "ore": 0,
+    "plant": 0,
+    "metal": 0,
+    "energy": 0,
+    "food": 0
+  },
+  "ResCopyList": {
+    "coal": 57.14,
+    "ore": 40,
+    "plant": 33.33,
+    "metal": 120,
+    "energy": 167.41,
+    "food": 220.16
+  }
+}

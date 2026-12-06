@@ -81,26 +81,24 @@ public class Resource
     {
         genName = Loc.Dict[Gen_name]; id=ID;
         name = Loc.Dict[Name]; factor = Factor; price = Price; isProducable = IsProducable; buildName = Loc.Dict[BuildName];
+        resourceProducedFrom = new();
         if (IDProducedFrom != null)
         {
             foreach(string producedId in IDProducedFrom){
-            List<Resource> resType = new List<Resource>();
             foreach(Resource res in ResourceList)
             {
                 if (res.ID == producedId)
                 {
-                    resType.Add(res);
+                    resourceProducedFrom.Add(res);
                 }
 
                 
             }
-                if(resType == null)
+                if(resourceProducedFrom == null)
                 {
                     var DefRes = new Resource("Default", 0.5F, 35F, false, null, "DefaultBuild", "Default", "default");
-                    resType.Add(DefRes);
+                    resourceProducedFrom.Add(DefRes);
                 }
-
-            resourceProducedFrom = resType;
         }}
         ResourceList.Add(this);
     }
