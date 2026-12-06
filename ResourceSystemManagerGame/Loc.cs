@@ -18,14 +18,31 @@ public class Loc
 
         if(!File.Exists(resName))
         {
-            //Console.WriteLine(Loc.Dict["loc_error"]);
+            Console.WriteLine(Loc.Dict["loc_error"]);
             return;
         }
         using StreamReader reader = new StreamReader(resName);
         string jsonText = reader.ReadToEnd();
 
         Dict = JsonSerializer.Deserialize<Dictionary<string, string>>(jsonText) ?? new Dictionary<string, string>();
+        SetStartLang(lang);
         Console.WriteLine(Loc.Dict["loc_succ"]);
+    }
+
+    public static void SetStartLang(string lang)
+    {
+        string LocalApplicationData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        string rsmDataPath = Path.Combine(LocalApplicationData, "RSM", "Data", "Settings");
+        string resName = Path.Combine(rsmDataPath, $"config.json");
+
+        string alldata = File.ReadAllText(resName);
+
+        Dictionary<string, string> localdict = JsonSerializer.Deserialize<Dictionary<string,string>>(alldata);
+        localdict["startLang"] = lang;
+        var options = new JsonSerializerOptions {WriteIndented = true};
+        string jsonText = JsonSerializer.Serialize<Dictionary<string,string>>(localdict,options);
+
+        File.WriteAllText(resName, jsonText);
     }
 
 }
