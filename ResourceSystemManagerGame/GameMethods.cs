@@ -286,8 +286,7 @@ public static class GameMethods
     
     public static void Build(object obj)
     {
-        object[] o1 = (object[])obj;
-        Player player = (Player)o1[0];
+        Player player = (Player)obj;
         #if !DEBUG
         Console.Clear();
         #endif
@@ -363,8 +362,7 @@ public static void BuySelectedBuilding(object obj)
 
     public static void SellResources(object obj)
     {
-        object[] o1 = (object[])obj;
-        Player player = (Player)o1[0];
+        Player player = (Player)obj;
         #if !DEBUG
         Console.Clear();
         #endif
@@ -440,11 +438,10 @@ public static void BuySelectedBuilding(object obj)
 
     public static void SellBuilding(object obj)
     {
-        object[] o1 = (object[])obj;
         #if !DEBUG
         Console.Clear();
         #endif
-        Player player = (Player)o1[0];
+        Player player = (Player)obj;
         List<Building> buildingList = player.GetBuildings();
 
         List<TextLabel> buildListForSell = new();
@@ -491,11 +488,11 @@ public static void BuySelectedBuilding(object obj)
 
     public static void Sell(object obj)
     {
-        object[] objArr = (object[])obj;
             #if !DEBUG
             Console.Clear();
             #endif
-            Player player = (Player)objArr[0];
+            Player player = (Player)obj;
+            object[] objArr = {player};
             TextLabel chooseItem = new("choose_sell_item");
             Action<object> SB = SellBuilding;
             Action<object> SR = SellResources;
@@ -512,9 +509,9 @@ public static void BuySelectedBuilding(object obj)
 
     public static Player ConfirmLoad(object obj)
     {
-        object[] objArr = (object[])obj;
         Player player = null;
-        playerCopy pC = (playerCopy)objArr[0];
+        playerCopy pC = (playerCopy)obj;
+        object[] objArr = {pC};
         TextLabel title = new("player_in_load", pC.Name, pC.ID, pC.SaveDate);
         Func<object, Player> LoadP = SaveAndLoad.Load;
         Action<object, object> deleteP = Confirmation;

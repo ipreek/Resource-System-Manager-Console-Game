@@ -43,17 +43,31 @@ public class Button :TextLabel, IRenderable
 
     public Button(string text, object delegat ,object[] info,params object[] listParams) : base(text, listParams)
     {
-        object action;
-        this.delegatList =
-        [
-            anonymAction, PlayerAction, doubleAct, tripleAct,
-            objectFunc, doubleFunc, tripleFunc, quadripleFunc
-        ];
-
-        action = delegatList.Find(r => r.GetType==delegat.GetType);
-
-        object act = delegatList.Find(r=>r.Equals(action));
-        act = delegat;
+        if (delegat is Action)
+        {
+            anonymAction = (Action)delegat;
+        }else if (delegat is Action<object>)
+        {
+            PlayerAction = (Action<object>)delegat;
+        }else if (delegat is Action<object, object>)
+        {
+            doubleAct = (Action<object,object>)delegat;
+        }else if (delegat is Action<object, object, object>)
+        {
+            tripleAct = (Action<object,object,object>)delegat;
+        }else if (delegat is Func<object>)
+        {
+            objectFunc = (Func<object>)delegat;
+        }else if (delegat is Func<object, object>)
+        {
+            doubleFunc = (Func<object,object>)delegat;
+        }else if (delegat is Func<object, object, object>)
+        {
+            tripleFunc = (Func<object,object,object>)delegat;
+        }else if (delegat is Func<object, object, object, object>)
+        {
+            quadripleFunc = (Func<object, object,object,object>)delegat;
+        }
 
         List<object> infoList = info.ToList<object>();
             if(infoList.Count>0){
@@ -72,35 +86,35 @@ public class Button :TextLabel, IRenderable
     {
         obj = null;
         if(this.IsChoosed){
-        if (anonymAction != null)
+        if (anonymAction != PlaceHolderAction)
         {
             anonymAction();
             return;
-        }else if (PlayerAction != null)
+        }else if (PlayerAction != PlaceHolderAction)
         {
             PlayerAction(info1);
             return;
-        }else if(doubleAct != null)
+        }else if(doubleAct != PlaceHolderAction)
         {
             doubleAct(info1, info2);
             return;
-        }else if(tripleAct != null)
+        }else if(tripleAct != PlaceHolderAction)
         {
             tripleAct(info1, info2, info3);
             return;
-        }else if (objectFunc != null)
+        }else if (objectFunc != PlaceHolderFunc)
         {
             obj = objectFunc();
             return;
-        }else if (doubleFunc != null)
+        }else if (doubleFunc != PlaceHolderFunc)
         {
             obj = doubleFunc(info1);
             return;
-        }else if (tripleFunc != null)
+        }else if (tripleFunc != PlaceHolderFunc)
         {
             obj = tripleFunc(info1, info2);
             return;
-        }else if(quadripleFunc != null)
+        }else if(quadripleFunc != PlaceHolderFunc)
         {
             obj = quadripleFunc(info1, info2, info3);
             return;
