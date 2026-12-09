@@ -12,9 +12,7 @@ public class Loc
 
     public static void GetLoc(object language)
     {
-        object[] langArr = (object[])language;
-        object langObj = langArr[0];
-        string lang = (string)langObj;
+        string lang = (string)language;
         string LocalApplicationData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         string rsmDataPath = Path.Combine(LocalApplicationData, "RSM", "Data", "Loc");
         string resName = Path.Combine(rsmDataPath, $"{lang}.json");
@@ -27,8 +25,10 @@ public class Loc
         using StreamReader reader = new StreamReader(resName);
         string jsonText = reader.ReadToEnd();
 
+
         Dict = JsonSerializer.Deserialize<Dictionary<string, string>>(jsonText) ?? new Dictionary<string, string>();
         SetStartLang(lang);
+        UserInterface.createMainMenu();
         Console.WriteLine(Loc.Dict["loc_succ"]);
     }
 

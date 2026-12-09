@@ -18,6 +18,7 @@ public class playerCopy
     public List<BuildCopy> BuildingList {get;set;}  = new List<BuildCopy>(); 
     public IDictionary<string, int> ResourceList {get;set;} = new Dictionary<string, int>();
     public Dictionary<string, float> ResCopyList {get;set;} = new Dictionary<string, float>();
+
 }
 public class BuildCopy
 {
@@ -55,6 +56,7 @@ public class SaveAndLoad
             ResCopyList_local.Add(resCopy);
         }
         DateTime dt = DateTime.UtcNow;
+        string version = Setting.mainVersion;
             playerCopy playerC = new playerCopy
             {
                 ID = p.ID,

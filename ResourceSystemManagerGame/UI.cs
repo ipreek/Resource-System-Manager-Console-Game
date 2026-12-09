@@ -426,3 +426,73 @@ public class InputField : TextLabel, IRenderable
         this.Input = Console.ReadLine();
     }
 }
+
+public static class UserInterface
+{
+    public static List<TextLabel> MainMenu {get;set;} = new();
+    public static List<TextLabel> GameMenu {get;set;} = new();
+    public static List<TextLabel> MainMenuMod {get;set;} = new();
+    public static List<TextLabel> GameMenuMod {get;set;} = new();
+    private static object[] nullArr = {};
+    public static void createMainMenu()
+    {
+        TextLabel name = new TextLabel("game_title", Gameplay.version);
+        Func<Player> newGame = GameMethods.NewGame;
+        Func<Player> loadGame = GameMethods.Load;
+        Action changeLang = GameMethods.ChangeLang;
+        Action logAc = GameMethods.UpdateLog;
+        Action exit = Gameplay.Exit;
+        
+        Button newGameButt = new Button("start_menu", newGame, nullArr);
+        Button loadGameButt = new Button("load_game", loadGame, nullArr);
+        Button changeLangButt = new Button("change_lang", changeLang, nullArr);
+        Button logB = new Button("log_button", logAc, nullArr);
+        Button exitButt = new Button("exit_button", exit, nullArr);
+        
+        MainMenu.Clear();
+        MainMenu.Add(name);
+        MainMenu.Add(newGameButt);
+        MainMenu.Add(loadGameButt);
+        MainMenu.Add(changeLangButt);
+        foreach(TextLabel tl in MainMenuMod)
+        {
+            MainMenu.Add(tl);
+        }
+        MainMenu.Add(logB);
+        MainMenu.Add(exitButt);
+
+    }
+
+    public static void createGameMenu(Player player)
+    {
+        
+        Action<object> bAct = GameMethods.Build;
+        Action wAct = player.Work;
+        Action<object> iAct = GameMethods.Info;
+        Action<object> sAct = GameMethods.Sell;
+        Action<object> svAct = SaveAndLoad.Save;
+        Action eAct = Gameplay.ToMenu;
+
+        object[] playerArr = {player};
+        object[] nothingArr = {};
+
+        Button bButt = new("build", bAct, playerArr);
+        Button wButt = new("work", wAct, nothingArr);
+        Button iButt = new("info", iAct, playerArr);
+        Button sButt = new("sell", sAct, playerArr);
+        Button svButt = new("save", svAct, playerArr);
+        Button exit = new("exit_button", eAct, nothingArr);
+
+        GameMenu.Clear();
+        GameMenu.Add(bButt);
+        GameMenu.Add(wButt);
+        GameMenu.Add(iButt);
+        GameMenu.Add(sButt);
+        GameMenu.Add(svButt);
+        foreach(TextLabel tl in GameMenuMod)
+        {
+            GameMenu.Add(tl);
+        }
+        GameMenu.Add(exit);
+    }
+}

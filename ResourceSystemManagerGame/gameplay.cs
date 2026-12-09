@@ -62,6 +62,7 @@ public static class Gameplay
         try{
             producingThread = new Thread(new ParameterizedThreadStart(threads.ProducingThread));
             producingThread.Start(player);
+            UserInterface.createGameMenu(player);
             Update(player);
         }catch(Exception ex)
             {
@@ -78,24 +79,10 @@ public static class Gameplay
         Console.Clear();
         #endif
         while(ProgramIsRunning==true){
-        Action<object> bAct = GameMethods.Build;
-        Action wAct = player.Work;
-        Action<object> iAct = GameMethods.Info;
-        Action<object> sAct = GameMethods.Sell;
-        Action<object> svAct = SaveAndLoad.Save;
-        Action eAct = ToMenu;
+        List<TextLabel> gameMenuList = UserInterface.GameMenu;
+        TextLabel[] gameMenuArr = gameMenuList.ToArray<TextLabel>();
 
-        object[] playerArr = {player};
-        object[] nothingArr = {};
-
-        Button bButt = new("build", bAct, playerArr);
-        Button wButt = new("work", wAct, nothingArr);
-        Button iButt = new("info", iAct, playerArr);
-        Button sButt = new("sell", sAct, playerArr);
-        Button svButt = new("save", svAct, playerArr);
-        Button exit = new("exit_button", eAct, nothingArr);
-
-        UiList<TextLabel> ui = new(3,bButt, wButt, iButt, sButt, svButt, exit);
+        UiList<TextLabel> ui = new(3,gameMenuArr);
         ui.Move(out Button button);
             button.OnClick(out object obk);
             }

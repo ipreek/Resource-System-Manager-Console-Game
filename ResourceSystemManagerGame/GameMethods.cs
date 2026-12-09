@@ -49,21 +49,10 @@ public static class GameMethods
 
     public static Player? Menu()
     {
+        List<TextLabel> mainMenuList = UserInterface.MainMenu;
+        TextLabel[] mainMenuArr = mainMenuList.ToArray<TextLabel>();
 
-        TextLabel name = new TextLabel("game_title", Gameplay.version);
-        Func<Player> newGame = NewGame;
-        Func<Player> loadGame = Load;
-        Action changeLang = ChangeLang;
-        Action logAc = UpdateLog;
-        Action exit = Gameplay.Exit;
-        
-        Button newGameButt = new Button("start_menu", newGame, nullArr);
-        Button loadGameButt = new Button("load_game", loadGame, nullArr);
-        Button changeLangButt = new Button("change_lang", changeLang, nullArr);
-        Button logB = new Button("log_button", logAc, nullArr);
-        Button exitButt = new Button("exit_button", exit, nullArr);
-
-        UiList<TextLabel> menuList = new UiList<TextLabel>(1,name, newGameButt, loadGameButt, changeLangButt, logB, exitButt);
+        UiList<TextLabel> menuList = new UiList<TextLabel>(1, mainMenuArr);
         menuList.Move(out Button selected);
 
         selected.OnClick(out object player);
