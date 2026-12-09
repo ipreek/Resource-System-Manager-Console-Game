@@ -10,7 +10,8 @@ namespace RSM
             Gameplay.ProgramIsRunning = true;
             OnFirstLaunch.CreateJson();
             Setting.GetCon();
-            Loc.GetLoc(Setting.StartLang);
+            object[] startlangs = {Setting.StartLang};
+            Loc.GetLoc(startlangs);
             Setting.GetResources();
             Console.WriteLine("Loading...");
 

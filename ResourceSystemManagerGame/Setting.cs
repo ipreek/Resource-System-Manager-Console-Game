@@ -36,6 +36,7 @@ public static class Setting
     private static int Hz{get;set;}
     private static int NeededSecsForRes{get;set;}
     public static string StartLang {get;set;}
+    public static string mainVersion {get;set;}
 
     public static Dictionary<string, string> listOfConfig {get;set;} = new Dictionary<string, string>();
     public static List<ResourceConfig> resListOfConfig {get;set;} = new List<ResourceConfig>();
@@ -61,6 +62,7 @@ public static class Setting
         Hz = Int32.Parse(listOfConfig["UpdateHz"]);
         NeededSecsForRes = Int32.Parse(listOfConfig["NeededSecsForRes"]);
         StartLang = listOfConfig["startLang"];
+        mainVersion = listOfConfig["mainVersion"];
 
         GameMethods.ammountMultiply = AmmountMultiply;
         GameMethods.buildFactor = BuildFactor;

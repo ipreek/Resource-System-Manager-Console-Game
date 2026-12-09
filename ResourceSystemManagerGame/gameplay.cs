@@ -85,25 +85,19 @@ public static class Gameplay
         Action<object> svAct = SaveAndLoad.Save;
         Action eAct = ToMenu;
 
-        Button bButt = new("build", bAct);
-        Button wButt = new("work", wAct);
-        Button iButt = new("info", iAct);
-        Button sButt = new("sell", sAct);
-        Button svButt = new("save", svAct);
-        Button exit = new("exit_button", eAct);
+        object[] playerArr = {player};
+        object[] nothingArr = {};
+
+        Button bButt = new("build", bAct, playerArr);
+        Button wButt = new("work", wAct, nothingArr);
+        Button iButt = new("info", iAct, playerArr);
+        Button sButt = new("sell", sAct, playerArr);
+        Button svButt = new("save", svAct, playerArr);
+        Button exit = new("exit_button", eAct, nothingArr);
 
         UiList<TextLabel> ui = new(3,bButt, wButt, iButt, sButt, svButt, exit);
         ui.Move(out Button button);
-            if (button.anonymAction != null)
-            {
-                button.OnClick();
-               
-            }
-            if (button.PlayerAction != null)
-            {
-                button.OnClick(player);
-            }
-            
+            button.OnClick(out object obk);
             }
     }
 

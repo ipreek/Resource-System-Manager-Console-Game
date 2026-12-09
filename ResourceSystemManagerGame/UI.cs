@@ -38,41 +38,102 @@ public class TextLabel : IRenderable
     }
 }
 
-public delegate Player getPlayer();
-
 public class Button :TextLabel, IRenderable
 {
-    public Button(string text, Action<object> action, params object[] listParams) : base(text,listParams)
+
+    public Button(string text, object delegat ,object[] info,params object[] listParams) : base(text, listParams)
     {
-        PlayerAction += action;
-    }
-    public Button(string text, getPlayer action, params object[] listParams) : base(text,listParams)
-    {
-        PlayerFunc += action;
+        object action;
+        this.delegatList =
+        [
+            anonymAction, PlayerAction, doubleAct, tripleAct,
+            objectFunc, doubleFunc, tripleFunc, quadripleFunc
+        ];
+
+        action = delegatList.Find(r => r.GetType==delegat.GetType);
+
+        object act = delegatList.Find(r=>r.Equals(action));
+        act = delegat;
+
+        List<object> infoList = info.ToList<object>();
+            if(infoList.Count>0){
+                this.info1 = infoList[0];
+                if(infoList.Count>1){
+                    this.info2 = infoList[1];
+                    if(infoList.Count>2){
+                        this.info3 = infoList[2];
+                    }
+                }
+            }
+
     }
 
-    public Button(string text, Action action, params object[] listParams) : base(text, listParams)
+    public void OnClick(out object obj)
     {
-        anonymAction += action;
+        obj = null;
+        if(this.IsChoosed){
+        if (anonymAction != null)
+        {
+            anonymAction();
+            return;
+        }else if (PlayerAction != null)
+        {
+            PlayerAction(info1);
+            return;
+        }else if(doubleAct != null)
+        {
+            doubleAct(info1, info2);
+            return;
+        }else if(tripleAct != null)
+        {
+            tripleAct(info1, info2, info3);
+            return;
+        }else if (objectFunc != null)
+        {
+            obj = objectFunc();
+            return;
+        }else if (doubleFunc != null)
+        {
+            obj = doubleFunc(info1);
+            return;
+        }else if (tripleFunc != null)
+        {
+            obj = tripleFunc(info1, info2);
+            return;
+        }else if(quadripleFunc != null)
+        {
+            obj = quadripleFunc(info1, info2, info3);
+            return;
+        }}
     }
 
-    public Button(string text, Func<object, Player> action, params object[] listParams) : base(text, listParams)
-    {
-        loadFunc += action;
-    }
+    public object info1 {get;set;}
+    public object info2 {get;set;}
+    public object info3 {get;set;}
+    public static void PlaceHolderAction()
+    {}
+    public static void PlaceHolderAction(object info1)
+    {}
+    public static void PlaceHolderAction(object info1, object info2)
+    {}
+    public static void PlaceHolderAction(object info1, object info2, object info3)
+    {}
+    
 
-    public Button(string text, Action<object, object> action, params object[] listParams) : base(text, listParams)
-    {
-        doubleAct += action;
-    }
-
-
-    public Button(string text, params object[] listParams) : base(text,listParams){}
-    public Action<object> PlayerAction {get;set;} = null;
-    public getPlayer PlayerFunc {get;set;}  = null;
-    public Action anonymAction {get;set;} = null;
-    public Func<object, Player> loadFunc {get;set;} = null;
-    public Action<object, object> doubleAct {get;set;} = null;
+    public static object PlaceHolderFunc(){return null;}
+    public static object PlaceHolderFunc(object info1){return null;}
+    public static object PlaceHolderFunc(object info1, object info2){return null;}
+    public static object PlaceHolderFunc(object info1, object info2, object info3){return null;}
+    public Action anonymAction {get;set;} = PlaceHolderAction;
+    public Action<object> PlayerAction {get;set;} = PlaceHolderAction;
+    public Action<object, object> doubleAct {get;set;} = PlaceHolderAction;
+    public Action<object, object, object> tripleAct {get;set;} = PlaceHolderAction;
+    public Func<object> objectFunc {get;set;} = PlaceHolderFunc;
+    public Func<object, object> doubleFunc {get;set;} = PlaceHolderFunc;
+    public Func<object, object, object> tripleFunc {get;set;} = PlaceHolderFunc;
+    public Func<object, object, object, object> quadripleFunc {get;set;} = PlaceHolderFunc;
+    
+    public List<object> delegatList {get;set;} = new();
     public bool IsChoosed{get;set;} = false;
 
     public void Choose()
@@ -85,54 +146,9 @@ public class Button :TextLabel, IRenderable
         this.IsChoosed = false;
         this.RenderedText = Text;
     }
-    public void OnClick(object obj)
-    {
-        if (this.IsChoosed){
-            if(PlayerAction != null)
-                PlayerAction(obj);
-        }
-    }
 
-    public void OnClick(object obj, object action)
-    {
-        if (this.IsChoosed)
-        {
-            if (doubleAct != null)
-            {
-                doubleAct(obj, action);
-            }
-        }
-    }
 
-    public void OnClick(out Player player)
-    {
-        player = null;
-        if(this.IsChoosed){
-        if(PlayerFunc!=null)
-            player = PlayerFunc();
-        }
-    }
-
-    public void OnClick(object obj, out Player player)
-    {
-        player = null;
-        if (this.IsChoosed)
-        {
-            if (loadFunc != null)
-            {
-                player = loadFunc(obj);
-            }
-        }
-    }
-
-    public void OnClick()
-    {
-        if (this.IsChoosed)
-        {
-            if(anonymAction != null)
-                anonymAction();
-        }
-    }
+    
 }
 
 public static class Ui

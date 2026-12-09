@@ -21,6 +21,7 @@ public static class GameMethods
     public static int cashAmount;
     public static int buildFactor;
 
+    private static object[] nullArr = {};
     public static bool IsOnlySpaces(string str)
     { 
         int spacesAmmount = 0;
@@ -50,29 +51,25 @@ public static class GameMethods
     {
 
         TextLabel name = new TextLabel("game_title", Gameplay.version);
-        getPlayer newGame = NewGame;
-        getPlayer loadGame = Load;
+        Func<Player> newGame = NewGame;
+        Func<Player> loadGame = Load;
         Action changeLang = ChangeLang;
         Action logAc = UpdateLog;
         Action exit = Gameplay.Exit;
-        Button newGameButt = new Button("start_menu", newGame);
-        Button loadGameButt = new Button("load_game", loadGame);
-        Button changeLangButt = new Button("change_lang", changeLang);
-        Button logB = new Button("log_button", logAc);
-        Button exitButt = new Button("exit_button", exit);
+        
+        Button newGameButt = new Button("start_menu", newGame, nullArr);
+        Button loadGameButt = new Button("load_game", loadGame, nullArr);
+        Button changeLangButt = new Button("change_lang", changeLang, nullArr);
+        Button logB = new Button("log_button", logAc, nullArr);
+        Button exitButt = new Button("exit_button", exit, nullArr);
 
         UiList<TextLabel> menuList = new UiList<TextLabel>(1,name, newGameButt, loadGameButt, changeLangButt, logB, exitButt);
         menuList.Move(out Button selected);
 
-        if(selected.anonymAction!= null)
-        {
-            selected.OnClick();
-            return null;
-        }
-        if(selected.PlayerFunc != null)
-        {
-            selected.OnClick(out Player player);
-            return player;
+        selected.OnClick(out object player);
+
+        if (player != null){
+            return (Player)player;
         }
 
         return null;
@@ -90,9 +87,9 @@ public static class GameMethods
             {
                 TextLabel tl = new(str.Key);
                 listOfLog.Add(tl);
-                Button nextB = new("next");
-                Button prevB = new("prev");
-                Button exitB = new("exit_button");
+                Button nextB = new("next", null, nullArr);
+                Button prevB = new("prev", null, nullArr);
+                Button exitB = new("exit_button", null, nullArr);
                 UiList<TextLabel> ui = new(2 ,tl, prevB, nextB, exitB);
                 LogList.Add(ui);
                 index++;
@@ -145,35 +142,26 @@ public static class GameMethods
             Dictionary<string, string> jsonstr = JsonSerializer.Deserialize<Dictionary<string,string>>(str11);
             title = jsonstr["title"];
             Action<object> changelang = Loc.GetLoc;
-            Button lang = new Button("title_ph", changelang, title);
+
+            string fileName = str.Replace("ResourceSystemManagerGame.Locals.", "");
+            fileName = fileName.Replace(".json", "");
+            object[] info = [fileName];
+
+            Button lang = new Button("title_ph", changelang,info,title);
             listOfElements.Add(lang);
             files.Add(str);
             index++;}
         }
-        Button exitButt = new Button("exit_button");
+        Button exitButt = new Button("exit_button", null, nullArr);
         listOfElements.Add(exitButt);
         TextLabel[] arrayOfLang = listOfElements.ToArray();
         UiList<TextLabel> chooseLang = new UiList<TextLabel>(1,arrayOfLang);
-        List<TextLabel> listOfLang = listOfElements;
-        listOfLang.Remove(exitButt);
-        listOfLang.Remove(langMenu);
 
         chooseLang.Move(out Button button);
 
-        if (button.anonymAction != null)
-        {
-            button.anonymAction();
-        }
-        if (button.PlayerAction != null)
-        {
-            int indexAtLangList = listOfLang.FindIndex(b => b.Equals(button));
-            string fileName = stream[indexAtLangList];
-            fileName = fileName.Replace("ResourceSystemManagerGame.Locals.", "");
-            fileName = fileName.Replace(".json", "");
-            button.PlayerAction(fileName);
-        }
-                Setting.GetResources();
-                return;
+        button.OnClick(out object obj);
+
+        return;
     }
 
     public static Player NewGame()
@@ -256,7 +244,7 @@ public static class GameMethods
                 index2++;
             }
 
-            Button exitButt = new Button("exit_button");
+            Button exitButt = new Button("exit_button",null,nullArr);
             listOfElements.Add(exitButt);
 
             TextLabel[] ArrayOE = listOfElements.ToArray();
@@ -264,7 +252,7 @@ public static class GameMethods
             UiList<TextLabel> uiList = new UiList<TextLabel>(1,ArrayOE);
             uiList.Move(out Button exit);
 
-            exit.OnClick();
+            exit.OnClick(out object someShit);
         }
 
     public static void BuyBuilding(object obj)
@@ -298,7 +286,8 @@ public static class GameMethods
     
     public static void Build(object obj)
     {
-        Player player = (Player)obj;
+        object[] o1 = (object[])obj;
+        Player player = (Player)o1[0];
         #if !DEBUG
         Console.Clear();
         #endif
@@ -313,33 +302,22 @@ public static class GameMethods
         {
            Action<object> action = BuySelectedBuilding;
            object price = res.Price*buildFactor;
-           Button bInBuyList = new Button("build_in_buy_list", action,res.BuildName, price);
+           object[] paramList = {player, res, price};
+           Button bInBuyList = new Button("build_in_buy_list",action, paramList,res.BuildName, price);
            listofElements.Add(bInBuyList);
         }
 
-        Button exitButt = new Button("exit_button");
+        Button exitButt = new Button("exit_button", null,nullArr);
         listofElements.Add(exitButt);
         List<TextLabel> listOfBuild = listofElements;
         TextLabel[] arrayOE = listofElements.ToArray();
-        listOfBuild.Remove(money);
-        listOfBuild.Remove(selectBuild);
-        listOfBuild.Remove(exitButt);
 
         
 
         UiList<TextLabel> bUiBuy = new UiList<TextLabel>(2,arrayOE);
         bUiBuy.Move(out Button button);
-        Resource resType = null;
-        float Price = 0F;
 
-        if(button.PlayerAction != null)
-        {
-            int indexAtList = listOfBuild.FindIndex(i=>i.Equals(button));
-            resType = resEnum[indexAtList];
-            Price = resType.Price*buildFactor;
-            object[] paramList = {player, resType, Price};
-            button.OnClick(paramList);
-        }
+        button.OnClick(out object smm);
 
 }
 
@@ -364,11 +342,15 @@ public static void BuySelectedBuilding(object obj)
                 ui.Add(param0);
             }
         }
+        Action<object> transAct = BuyBuilding;
+        object[] paramlist = {player, resType, Price};
+        object[] listForConf = {paramlist, transAct};
+        object[] playerArr = {player};
 
         Action<object,object> conf = Confirmation;
         Action<object> act = Build;
-        Button confB = new("build", conf);
-        Button exitB = new("exit_button", act);
+        Button confB = new("build", conf, listForConf);
+        Button exitB = new("exit_button", act, playerArr);
 
         ui.Add(confB);
         ui.Add(exitB);
@@ -376,21 +358,13 @@ public static void BuySelectedBuilding(object obj)
         UiList<TextLabel> uiList = new(1, ui.ToArray());
         uiList.Move(out Button b);
 
-        if (b.doubleAct != null)
-        {
-            Action<object> transAct = BuyBuilding;
-            object[] paramlist = {player, resType, Price};
-            b.OnClick(paramlist, transAct);
-        }
-        if (b.PlayerAction != null)
-        {
-            b.OnClick(player);
-        }
+        b.OnClick(out object obj1);
     }
 
     public static void SellResources(object obj)
     {
-        Player player = (Player)obj;
+        object[] o1 = (object[])obj;
+        Player player = (Player)o1[0];
         #if !DEBUG
         Console.Clear();
         #endif
@@ -436,7 +410,7 @@ public static void BuySelectedBuilding(object obj)
             TextLabel notSell = new TextLabel("not_sell");
             sellList.Add(notSell);
         }
-        Button exit = new Button("exit_button");
+        Button exit = new Button("exit_button",null,nullArr);
         sellList.Add(exit);
         TextLabel[] sellArray = sellList.ToArray();
         UiList<TextLabel> uiList = new UiList<TextLabel>(sellArray.Length ,sellArray);
@@ -458,7 +432,7 @@ public static void BuySelectedBuilding(object obj)
 
         TextLabel bSell = new TextLabel("sell_build", build.ProduceType.BuildName, build.Name, Price);
         TextLabel moneyCount = new TextLabel("money_sell_coun", player.Money);
-        Button exit = new Button("exit_button");
+        Button exit = new Button("exit_button", null,nullArr);
 
         UiList<TextLabel> sellOut = new(1,bSell, moneyCount, exit);
         sellOut.Move(out Button button);
@@ -466,10 +440,11 @@ public static void BuySelectedBuilding(object obj)
 
     public static void SellBuilding(object obj)
     {
+        object[] o1 = (object[])obj;
         #if !DEBUG
         Console.Clear();
         #endif
-        Player player = (Player)obj;
+        Player player = (Player)o1[0];
         List<Building> buildingList = player.GetBuildings();
 
         List<TextLabel> buildListForSell = new();
@@ -479,10 +454,13 @@ public static void BuySelectedBuilding(object obj)
         foreach (Building b in buildingList)
         {
             Action<object, object> action = Confirmation;
-            Button bInSellList = new("build_in_sell_list", action,b.ProduceType.BuildName, b.Name, b.Level, b.TotalIncome, b.TotalSpending, b.TotalProfit);
+            object[] paramList = {player, b};
+            Action<object> transferedAction = SellChoosedBuilding;
+            object[] arrForSell = {paramList, transferedAction};
+            Button bInSellList = new("build_in_sell_list", action,arrForSell,b.ProduceType.BuildName, b.Name, b.Level, b.TotalIncome, b.TotalSpending, b.TotalProfit);
             buildListForSell.Add(bInSellList);
         }
-        Button exit = new("exit_button");
+        Button exit = new("exit_button", null, nullArr);
         buildListForSell.Add(exit);
 
         TextLabel[] buildArrayForSell = buildListForSell.ToArray();
@@ -491,81 +469,67 @@ public static void BuySelectedBuilding(object obj)
 
         bSellList.Move(out Button button);
 
-        buildListForSell.Remove(selectBuild);
-        buildListForSell.Remove(exit);
-
-        if (button.PlayerAction != null)
-        {
-            int findAtIndex = buildListForSell.FindIndex(b=>b.Equals(button));
-            Building build = buildingList[findAtIndex];
-            object[] paramList = {player, build};
-            Action<object> transferedAction = SellChoosedBuilding;
-            button.OnClick(transferedAction, paramList);
-        }
+        button.OnClick(out object ob);
 
     }
 
-    public static void Confirmation(object obj, object delegat )
+    public static void Confirmation(object objects, object delegat)
     {
+        object[] objectArr = (object[])objects;
+
         TextLabel areyousure = new("sure_qu");
 
         Action<object> action = (Action<object>)delegat;
-        Button ye = new("yes",action);
-        Button n = new("no");
+        Button ye = new("yes",action, objectArr);
+        Button n = new("no", null, nullArr);
 
         UiList<TextLabel> yeOrN = new(2,areyousure, ye,n);
         yeOrN.Move(out Button button);
 
-        if(button.PlayerAction!= null)
-        {
-            button.OnClick(obj);
-        }
+            button.OnClick(out object ob);
     }
 
     public static void Sell(object obj)
     {
+        object[] objArr = (object[])obj;
             #if !DEBUG
             Console.Clear();
             #endif
-            Player player = (Player)obj;
+            Player player = (Player)objArr[0];
             TextLabel chooseItem = new("choose_sell_item");
             Action<object> SB = SellBuilding;
             Action<object> SR = SellResources;
-            Button buildItem = new("build_sell", SB);
-            Button resItem = new("res_sell", SR);
-            Button exit = new("exit_button");
+            Button buildItem = new("build_sell", SB, objArr);
+            Button resItem = new("res_sell", SR, objArr);
+            Button exit = new("exit_button",null,nullArr);
 
             UiList<TextLabel> uiList = new(3,chooseItem, buildItem, resItem, exit);
             uiList.Move(out Button button);
 
-            if (button.PlayerAction != null)
-            {
-                button.OnClick(player);
-            } 
+            button.OnClick(out object ob);
         
     }
 
     public static Player ConfirmLoad(object obj)
     {
+        object[] objArr = (object[])obj;
         Player player = null;
-        playerCopy pC = (playerCopy)obj;
+        playerCopy pC = (playerCopy)objArr[0];
         TextLabel title = new("player_in_load", pC.Name, pC.ID, pC.SaveDate);
         Func<object, Player> LoadP = SaveAndLoad.Load;
         Action<object, object> deleteP = Confirmation;
-        Button loadButt = new("load", LoadP);
-        Button deleteButt = new("delete", deleteP);
-        Button returnButt = new("return");
+        Button loadButt = new("load", LoadP, objArr);
+        Button deleteButt = new("delete", deleteP, objArr);
+        Button returnButt = new("return",null,nullArr);
 
         UiList<TextLabel> uiList = new(3,title, loadButt, deleteButt, returnButt);
         uiList.Move(out Button button);
 
-        if (button.loadFunc != null)
+        button.OnClick(out object ob);
+
+        if (ob != null)
         {
-            button.OnClick(pC, out player);
-        }
-        if(button.doubleAct != null)
-        {
-            button.OnClick(pC, DeleteFile);
+            return (Player)ob;
         }
 
         return player;
@@ -573,7 +537,8 @@ public static void BuySelectedBuilding(object obj)
 
     public static void DeleteFile(object obj)
     {
-        playerCopy pC = (playerCopy)obj;
+        object[] ob1 = (object[])obj;
+        playerCopy pC = (playerCopy)ob1[0];
 
         List<playerCopy> playerCopies = SaveAndLoad.LoadAllFiles();
 
@@ -597,31 +562,29 @@ public static void BuySelectedBuilding(object obj)
             Player player = null;
             foreach(playerCopy pC in loadList)
             {
+                object[] arrForFunc = {pC};
                 Func<object, Player> func = ConfirmLoad;
-                Button fileForLoad = new("player_in_load", func, pC.Name, pC.ID, pC.SaveDate);
+                Button fileForLoad = new("player_in_load", func,arrForFunc,pC.Name, pC.ID, pC.SaveDate);
                fileList.Add(fileForLoad);
             }
-            Button exit = new("exit_button");
+            Button exit = new("exit_button",null,nullArr);
             fileList.Add(exit);
 
             TextLabel[] fileArray = fileList.ToArray();
-            fileList.Remove(chooseText);
-            fileList.Remove(exit);
 
             UiList<TextLabel> uiListForLoad = new(1,fileArray);
 
             uiListForLoad.Move(out Button button);
-            if (button.loadFunc != null)
+            button.OnClick(out object pl);
+            if (pl != null)
             {
-                int findAtIndex = fileList.FindIndex(b=>b.Equals(button));
-                playerCopy pC = loadList[findAtIndex];
-                button.OnClick(pC, out player);
-            } 
+                return (Player)pl;
+            }
             return player;
         }else
         {
             TextLabel lmao = new("save_not_found");
-            Button lmaoButt = new("exit_button");
+            Button lmaoButt = new("exit_button",null,nullArr);
 
             UiList<TextLabel> NoSaves = new(1,lmao, lmaoButt);
             NoSaves.Move(out Button button);

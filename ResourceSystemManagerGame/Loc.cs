@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Text.Json;
 using System.Reflection;
+using System.Security.AccessControl;
 
 namespace RSM;
 
@@ -11,7 +12,9 @@ public class Loc
 
     public static void GetLoc(object language)
     {
-        string lang = (string)language;
+        object[] langArr = (object[])language;
+        object langObj = langArr[0];
+        string lang = (string)langObj;
         string LocalApplicationData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         string rsmDataPath = Path.Combine(LocalApplicationData, "RSM", "Data", "Loc");
         string resName = Path.Combine(rsmDataPath, $"{lang}.json");

@@ -109,7 +109,7 @@ public class SaveAndLoad
 
                     File.Move(tempPath, filePath);
                     TextLabel succ = new("succ_save");
-                    Button exit = new("exit_button");
+                    Button exit = new("exit_button",null,null);
                     UiList<TextLabel> ui = new UiList<TextLabel>(1, succ, exit);
                     ui.Move(out Button b);
                     Console.WriteLine(Loc.Dict["succ_save"]);

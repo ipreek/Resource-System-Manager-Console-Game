@@ -1,5 +1,6 @@
 {
-    "Version": "1.3 build 061209",
+    "Version": "1.3 build 091201",
+    "mainVersion": "1.3",
     "update": "true",
     "DefaultPlayerXP": "10",
     "AmmountMultiply": "100",

@@ -135,7 +135,7 @@ public class Player : Entity
         }
         TextLabel money = new("earn_money", Payment);
         TextLabel xp = new("gain_exp", Xp);
-        Button exit = new("exit_button");
+        Button exit = new("exit_button", null,null);
         list.Add(money);
         list.Add(xp);
         list.Add(exit);
