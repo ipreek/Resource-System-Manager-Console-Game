@@ -10,6 +10,7 @@ public class OnFirstLaunch
     {
         string LocalDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         string rsmDataPath = Path.Combine(LocalDataPath, "RSM", "Data");
+        string modPath = Path.Combine(LocalDataPath, "RSM", "Mods");
         Assembly ass = Assembly.GetExecutingAssembly();
         string[] filesAss = ass.GetManifestResourceNames();
         if (!Directory.Exists(rsmDataPath))
@@ -26,6 +27,11 @@ public class OnFirstLaunch
         if (!Directory.Exists(setPath))
         {
             Directory.CreateDirectory(setPath);
+        }
+
+        if (!Directory.Exists(modPath))
+        {
+            Directory.CreateDirectory(modPath);
         }
     
             foreach(string stream in filesAss)
