@@ -5,7 +5,7 @@
     "DefaultPlayerXP": "10",
     "AmmountMultiply": "100",
     "XPMultiply": "0.5",
-    "SpendMultiply": "0.1",
+    "SpendMultiply": "1",
     "CashAmmount": "5000",
     "BuildFactor": "250",
     "EntityLvlPow": "1.2",

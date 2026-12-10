@@ -63,7 +63,7 @@
     "return": "Return",
     "not_sell": "Nothing to sell:(",
     "game_title": "Resource System Manager - console edition\n\t\t{0}",
-    "res_list": "{0}: {1}",
+    "res_list": "{0}: {1} Price: {2:F2}",
     "title_ph": "{0}",
     "build" : "Build",
     "work": "Work",
@@ -78,9 +78,9 @@
     "log_4": "10/12/2026:   1.2.2\n-Added info about building in build menu\n-Changed the way buttons working\n-Added new method for creating UI and modifying it (for main menu and game menu)\n-Fixed some bugs",
     "next": ">>",
     "prev": "<<",
-    "build_params": "Building: {0}\nPrice: {1}\nResource type: {2}({3})\n",
+    "build_params": "Building: {0}\nPrice: {1}\nResource type: {2}(default production: {3})\n",
     "build_produced_params": "Produced from:",
-    "res_produced_params": " {0}({1})",
+    "res_produced_params": " {0}(default spending: {1})",
     "Default": "DefaultRes",
     "DefaultBuild": "Default Building"
 }

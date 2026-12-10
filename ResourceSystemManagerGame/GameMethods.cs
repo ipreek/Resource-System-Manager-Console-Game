@@ -209,7 +209,7 @@ public static class GameMethods
             listOfElements.Add(storageTitel);
             foreach(var r in storage)
             {
-                TextLabel resLabel = new TextLabel("res_list", r.Key.Name, r.Value);
+                TextLabel resLabel = new TextLabel("res_list", r.Key.Name, r.Value, r.Key.Price);
                 listOfElements.Add(resLabel);
                 if(index1 %2 == 0)
             {
@@ -320,15 +320,17 @@ public static void BuySelectedBuilding(object obj)
         float Price = (float)listOFBParams[2];
         List<TextLabel> ui = new();
 
-        TextLabel title = new("build_params", resType.BuildName, Price, resType.Name, resType.Factor);
+        object resTypeFactor = resType.Factor*GameMethods.ammountMultiply;
+        TextLabel title = new("build_params", resType.BuildName, Price, resType.Name, resTypeFactor);
         ui.Add(title);
         if(resType.IsProducable == true)
         { 
             TextLabel producedfromTitle = new("build_produced_params");
             ui.Add(producedfromTitle);
             foreach(Resource product in resType.ResourceProducedFrom)
-            {
-                TextLabel param0 = new("res_produced_params", product.Name, product.Factor);
+            {   
+                object productFactor = product.Factor*spendMultiply*ammountMultiply;
+                TextLabel param0 = new("res_produced_params", product.Name, productFactor);
                 ui.Add(param0);
             }
         }
