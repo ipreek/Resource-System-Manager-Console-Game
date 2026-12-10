@@ -111,6 +111,8 @@ public class Building : Entity
 
         int ammount = (int)(((produceQ*(playerLevel+(buildingLevel*spendMultiply)))*ammountMultiply));
 
+        
+
         CompleteSpend(player, resType, ammount);
     }
     }

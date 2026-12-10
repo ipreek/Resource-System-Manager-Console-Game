@@ -22,6 +22,7 @@ public static class GameMethods
     public static int buildFactor;
 
     private static object[] nullArr = {};
+
     public static bool IsOnlySpaces(string str)
     { 
         int spacesAmmount = 0;
@@ -500,11 +501,12 @@ public static void BuySelectedBuilding(object obj)
     {
         Player player = null;
         playerCopy pC = (playerCopy)obj;
-        object[] objArr = {pC};
+        object[] objArrpC = {pC};
+        object[] objArr = {objArrpC, DeleteFile};
         TextLabel title = new("player_in_load", pC.Name, pC.ID, pC.SaveDate);
         Func<object, Player> LoadP = SaveAndLoad.Load;
         Action<object, object> deleteP = Confirmation;
-        Button loadButt = new("load", LoadP, objArr);
+        Button loadButt = new("load", LoadP, objArrpC);
         Button deleteButt = new("delete", deleteP, objArr);
         Button returnButt = new("return",null,nullArr);
 
@@ -523,8 +525,7 @@ public static void BuySelectedBuilding(object obj)
 
     public static void DeleteFile(object obj)
     {
-        object[] ob1 = (object[])obj;
-        playerCopy pC = (playerCopy)ob1[0];
+        playerCopy pC = (playerCopy)obj;
 
         List<playerCopy> playerCopies = SaveAndLoad.LoadAllFiles();
 
