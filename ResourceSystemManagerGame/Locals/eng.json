@@ -75,12 +75,18 @@
     "log_1": "20/11/2026:   1.1\n-Added Localisation support\n-Change saving algorithm\n-Added russian localisation",
     "log_2": "05/12/2026:   1.2\n-Changed UI system\n-Added config file\n-Added method on start for creating setting files",
     "log_3": "06/12/2026:   1.2.1\n-Changed display in working, selling and load menu\n-Added update logs\n-Fixed bug when resources and buildings don't translate to other languages\n-Added saving of started language for selected by player\n-Fixed bug where save file cannot be deleted",
-    "log_4": "10/12/2026:   1.2.2\n-Added info about building in build menu\n-Changed the way buttons working\n-Added new method for creating UI and modifying it (for main menu and game menu)\n-Fixed some bugs",
+    "log_4": "10/12/2026:   1.2.2\n-Added info about building in build menu\n-Changed the way buttons working\n-Added new method for creating UI and modifying it (for main menu and game menu)\n-Fixed some bugs\n-Changed info about player and building\n-Changed balance of economics\n-Added two new type of resources: canned food and batteries",
     "next": ">>",
     "prev": "<<",
     "build_params": "Building: {0}\nPrice: {1}\nResource type: {2}(default production: {3})\n",
     "build_produced_params": "Produced from:",
     "res_produced_params": " {0}(default spending: {1})",
     "Default": "DefaultRes",
-    "DefaultBuild": "Default Building"
+    "DefaultBuild": "Default Building",
+    "res_battery": "Battery",
+    "gen_battery": "Battery",
+    "build_battery": "Battery fabric",
+    "res_canFood": "Canned Food",
+    "gen_canFood": "Canned Food",
+    "build_canFood": "Canned Food Production"
 }
