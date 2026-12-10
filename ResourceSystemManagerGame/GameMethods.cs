@@ -291,7 +291,8 @@ public static class GameMethods
         {
            Action<object> action = BuySelectedBuilding;
            object price = res.Price*buildFactor;
-           object[] paramList = {player, res, price};
+           object[] paramListIn = {player, res, price};
+           object[] paramList = {paramListIn};
            Button bInBuyList = new Button("build_in_buy_list",action, paramList,res.BuildName, price);
            listofElements.Add(bInBuyList);
         }
@@ -332,7 +333,8 @@ public static void BuySelectedBuilding(object obj)
             }
         }
         Action<object> transAct = BuyBuilding;
-        object[] paramlist = {player, resType, Price};
+        object[] paramlistIn = {player, resType, Price};
+        object[] paramlist = {paramlistIn};
         object[] listForConf = {paramlist, transAct};
         object[] playerArr = {player};
 
