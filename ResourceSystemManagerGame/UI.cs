@@ -89,34 +89,42 @@ public class Button :TextLabel, IRenderable
         if (anonymAction != PlaceHolderAction)
         {
             anonymAction();
+            this.UnChoose();
             return;
         }else if (PlayerAction != PlaceHolderAction)
         {
             PlayerAction(info1);
+            this.UnChoose();
             return;
         }else if(doubleAct != PlaceHolderAction)
         {
             doubleAct(info1, info2);
+            this.UnChoose();
             return;
         }else if(tripleAct != PlaceHolderAction)
         {
             tripleAct(info1, info2, info3);
+            this.UnChoose();
             return;
         }else if (objectFunc != PlaceHolderFunc)
         {
             obj = objectFunc();
+            this.UnChoose();
             return;
         }else if (doubleFunc != PlaceHolderFunc)
         {
             obj = doubleFunc(info1);
+            this.UnChoose();
             return;
         }else if (tripleFunc != PlaceHolderFunc)
         {
             obj = tripleFunc(info1, info2);
+            this.UnChoose();
             return;
         }else if(quadripleFunc != PlaceHolderFunc)
         {
             obj = quadripleFunc(info1, info2, info3);
+            this.UnChoose();
             return;
         }}
     }

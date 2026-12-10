@@ -145,7 +145,6 @@ public class Player : Entity
         UiList<TextLabel> ui = new(1, uiArray);
         ui.Move(out Button but);
         
-        GameMethods.Waiting(this);
     }
 
     public int GetXpCapForPlayer()

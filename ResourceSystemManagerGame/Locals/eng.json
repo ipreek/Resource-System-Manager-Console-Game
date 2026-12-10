@@ -75,7 +75,7 @@
     "log_1": "20/11/2026:   1.1\n-Added Localisation support\n-Change saving algorithm\n-Added russian localisation",
     "log_2": "05/12/2026:   1.2\n-Changed UI system\n-Added config file\n-Added method on start for creating setting files",
     "log_3": "06/12/2026:   1.2.1\n-Changed display in working, selling and load menu\n-Added update logs\n-Fixed bug when resources and buildings don't translate to other languages\n-Added saving of started language for selected by player\n-Fixed bug where save file cannot be deleted",
-    "log_4": "10/12/2026:   1.2.2\n-Added info about building in build menu\n-Changed the way buttons working\n-Added new method for creating UI and modifying it (for main menu and game menu)",
+    "log_4": "10/12/2026:   1.2.2\n-Added info about building in build menu\n-Changed the way buttons working\n-Added new method for creating UI and modifying it (for main menu and game menu)\n-Fixed some bugs",
     "next": ">>",
     "prev": "<<",
     "build_params": "Building: {0}\nPrice: {1}\nResource type: {2}({3})\n",
