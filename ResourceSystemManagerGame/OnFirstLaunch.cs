@@ -1,9 +1,9 @@
 using System;
 using System.IO;
 using System.Reflection;
+using System.Text.Json;
 
 namespace RSM;
-
 public class OnFirstLaunch
 {
     public static void CreateJson()
@@ -52,6 +52,13 @@ public class OnFirstLaunch
                     string jsonText = sr.ReadToEnd();
                     string fileName = stream.Replace("ResourceSystemManagerGame.settings.", "");
                     string filePath = Path.Combine(setPath, fileName);
+
+                if (stream.Contains("config.json"))
+                {
+                    Dictionary<string,string> abomination = JsonSerializer.Deserialize<Dictionary<string,string>>(jsonText);
+
+                    Setting.mainVersion = abomination["mainVersion"];
+                }
 
                     if(!File.Exists(filePath)){
                     File.WriteAllText(filePath, jsonText);}

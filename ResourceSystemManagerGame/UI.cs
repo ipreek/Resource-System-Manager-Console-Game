@@ -9,6 +9,15 @@ namespace RSM;
 public interface IRenderable
 {
     public void Render();
+    public string Text {get;set;}
+    public string RenderedText {get;set;}
+}
+public interface IButton : IRenderable
+{
+    public void OnClick(out object obj);
+    public void Choose();
+    public void UnChoose();
+    public bool IsChoosed {get;set;}
 }
 public class TextLabel : IRenderable 
 {
@@ -38,7 +47,7 @@ public class TextLabel : IRenderable
     }
 }
 
-public class Button :TextLabel, IRenderable
+public class Button :TextLabel, IRenderable, IButton
 {
 
     public Button(string text, object delegat ,object[] info,params object[] listParams) : base(text, listParams)
@@ -188,19 +197,19 @@ public class UiList<T>
 {
     private static int _SpeedOfUpdate {get;set;} = Ui.SpeedOfUpdate;
     public T UiElement {get;set;}
-    private List<List<TextLabel>> Dimensions {get;set;} = new List<List<TextLabel>>();
-    public UiList(int LengthOfUiDimension ,params TextLabel[] uiElements)
+    private List<List<IRenderable>> Dimensions {get;set;} = new List<List<IRenderable>>();
+    public UiList(int LengthOfUiDimension ,params IRenderable[] uiElements)
     {
         int index = 0;
         int dims = 0;
 
         float dimAmmountF = 1F;
         int dimAmmount = 1;
-        List<TextLabel> listOfButtonsOnly = new();
+        List<IRenderable> listOfButtonsOnly = new();
 
-        foreach(TextLabel tl in uiElements)
+        foreach(IRenderable tl in uiElements)
         {
-            if(tl is Button)
+            if(tl is IButton)
             {
                 listOfButtonsOnly.Add(tl);
             }
@@ -221,13 +230,13 @@ public class UiList<T>
         
 
         for (int i = 0; i<dimAmmount; i++){
-            List<TextLabel> localList = new List<TextLabel>();
+            List<IRenderable> localList = new List<IRenderable>();
             this.Dimensions.Add(localList);
         }
 
-        foreach(TextLabel element in uiElements)
+        foreach(IRenderable element in uiElements)
         {
-            if (element is not Button)
+            if (element is not IButton)
             {
                 this.Dimensions[0].Add(element);
             }else{
@@ -258,13 +267,13 @@ public class UiList<T>
             }
     }
 
-    public TextLabel GetElement(int dim, int element) => this.Dimensions[dim][element];
+    public IRenderable GetElement(int dim, int element) => this.Dimensions[dim][element];
 
     public int GetIndex(int dim, TextLabel element) => this.Dimensions[dim].FindIndex(e => e.Equals(element));
 
-    public int GetDimension(TextLabel element)
+    public int GetDimension(IRenderable element)
     {   int defaultDim = -1;
-        foreach(List<TextLabel> localList in this.Dimensions)
+        foreach(List<IRenderable> localList in this.Dimensions)
         {
             if(localList.Contains(element))
                 return this.Dimensions.FindIndex(l => l.Equals(localList));
@@ -272,7 +281,7 @@ public class UiList<T>
         return defaultDim;
     }
 
-    public int GetIndex(TextLabel element)
+    public int GetIndex(IRenderable element)
     {
         int dim = GetDimension(element);
         return this.Dimensions[dim].FindIndex(e => e.Equals(element));
@@ -281,14 +290,14 @@ public class UiList<T>
     public void RenderAll()
     {
         int sum =0;
-        foreach(List<TextLabel> list in Dimensions)
+        foreach(List<IRenderable> list in Dimensions)
         {
             Console.Write("\n");
-            foreach(TextLabel tl in list)
-            {   if(tl is Button){
+            foreach(IRenderable tl in list)
+            {   if(tl is IButton){
                 sum++;
                 string newText = $"{sum}.{tl.Text}  ";
-                if ((tl as Button).IsChoosed == false){
+                if ((tl as IButton).IsChoosed == false){
                 tl.RenderedText = newText;}
                 tl.Render();
                 
@@ -301,11 +310,11 @@ public class UiList<T>
         }
     }
 
-    public void Move(out Button? button)
+    public void Move(out IButton? button)
     {
         Pointer MovingPointer = new Pointer();
-        Button? selectedButton = (Button)Dimensions[1][0];
-        Button? lastButton = (Button)Dimensions[1][0];
+        IButton? selectedButton = (IButton)Dimensions[1][0];
+        IButton? lastButton = (IButton)Dimensions[1][0];
         button = null;
         bool breakTheCycle = false;
 
@@ -394,7 +403,7 @@ public class Pointer
 {
     public int Y {get;set;}
     public int X {get;set;}
-    public Button SelectedButton {get;set;}
+    public IButton SelectedButton {get;set;}
 
     public Pointer()
     {
@@ -402,10 +411,10 @@ public class Pointer
         this.X=0;
     }
 
-    public void SelectButton(IList<List<TextLabel>> list, ref Button element, ref Button lastB)
+    public void SelectButton(IList<List<IRenderable>> list, ref IButton element, ref IButton lastB)
     {
         try{
-        SelectedButton = (Button)list[Y][X];
+        SelectedButton = (IButton)list[Y][X];
         SelectedButton.Choose();
         element = SelectedButton;
         }

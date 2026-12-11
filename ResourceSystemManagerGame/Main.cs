@@ -15,7 +15,8 @@ namespace RSM
             object startlangs = (object)Setting.StartLang;
             Loc.GetLoc(startlangs);
             Setting.GetResources();
-
+            ModManager.CheckModFolder();
+            
             Gameplay.Start();
         }
     }

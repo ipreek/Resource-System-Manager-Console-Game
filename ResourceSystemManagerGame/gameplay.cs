@@ -83,7 +83,7 @@ public static class Gameplay
         TextLabel[] gameMenuArr = gameMenuList.ToArray<TextLabel>();
 
         UiList<TextLabel> ui = new(3,gameMenuArr);
-        ui.Move(out Button button);
+        ui.Move(out IButton button);
             button.OnClick(out object obk);
             }
     }
@@ -106,6 +106,7 @@ public static class Gameplay
         threads.ThreadIsRunning = false;
         try{
         producingThread.Join();
+        ModManager.ModThread.Join();
         }catch(Exception ex)
         {
             Console.WriteLine("Thread not started!");

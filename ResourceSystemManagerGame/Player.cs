@@ -143,7 +143,7 @@ public class Player : Entity
         TextLabel[] uiArray = list.ToArray();
 
         UiList<TextLabel> ui = new(1, uiArray);
-        ui.Move(out Button but);
+        ui.Move(out IButton but);
         
     }
 

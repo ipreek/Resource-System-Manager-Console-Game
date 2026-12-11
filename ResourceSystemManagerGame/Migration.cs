@@ -4,5 +4,5 @@ namespace RSM;
 
 public static class Migration
 {
-
+    
 }

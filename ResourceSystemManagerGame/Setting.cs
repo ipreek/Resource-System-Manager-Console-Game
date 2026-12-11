@@ -63,7 +63,7 @@ public static class Setting
         Hz = Int32.Parse(listOfConfig["UpdateHz"]);
         NeededSecsForRes = Int32.Parse(listOfConfig["NeededSecsForRes"]);
         StartLang = listOfConfig["startLang"];
-        mainVersion = listOfConfig["mainVersion"];
+
 
         GameMethods.ammountMultiply = AmmountMultiply;
         GameMethods.buildFactor = BuildFactor;

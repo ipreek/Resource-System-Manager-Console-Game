@@ -47,6 +47,7 @@ public static class threads
         while(ThreadIsRunning == true)
         {
             Player? player = obj as Player;
+            GameMethods.CurrentPlayer = player;
             double now = sw.Elapsed.TotalSeconds;
             double dt = (now-lastS);
             if(dt >= 1)
@@ -57,5 +58,16 @@ public static class threads
             }
             //Thread.Sleep(50);
         }
-    }   
+    }
+
+    public static void UpdateMods(object? obj)
+    {
+        var mods = ModManager.modList;
+        while(ThreadIsRunning){
+        foreach(IMod mod in mods)
+        {
+            mod.PerTick();
+            Thread.Sleep(50);
+        }}
+    }
 }

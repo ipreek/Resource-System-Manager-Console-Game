@@ -114,7 +114,7 @@ public class SaveAndLoad
                     object[] nullArr = {};
                     Button exit = new("exit_button",null,nullArr);
                     UiList<TextLabel> ui = new UiList<TextLabel>(1, succ, exit);
-                    ui.Move(out Button b);
+                    ui.Move(out IButton b);
                     Console.WriteLine(Loc.Dict["succ_save"]);
                     break;
                 }catch (IOException ex)

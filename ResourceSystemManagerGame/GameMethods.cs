@@ -21,7 +21,14 @@ public static class GameMethods
     public static int cashAmount;
     public static int buildFactor;
 
+    public static Player CurrentPlayer = null;
+
     private static object[] nullArr = {};
+
+    public static void GetPlayer(out Player player)
+    {
+        player = CurrentPlayer;
+    }
 
     public static bool IsOnlySpaces(string str)
     { 
@@ -54,7 +61,7 @@ public static class GameMethods
         TextLabel[] mainMenuArr = mainMenuList.ToArray<TextLabel>();
 
         UiList<TextLabel> menuList = new UiList<TextLabel>(1, mainMenuArr);
-        menuList.Move(out Button selected);
+        menuList.Move(out IButton selected);
 
         selected.OnClick(out object player);
 
@@ -91,7 +98,7 @@ public static class GameMethods
 
             while(true){
                 
-            LogList[i].Move(out Button butt);
+            LogList[i].Move(out IButton butt);
 
             if (butt.Text == Loc.Dict["next"]&&i<LogList.Count-1)
             {
@@ -147,7 +154,7 @@ public static class GameMethods
         TextLabel[] arrayOfLang = listOfElements.ToArray();
         UiList<TextLabel> chooseLang = new UiList<TextLabel>(1,arrayOfLang);
 
-        chooseLang.Move(out Button button);
+        chooseLang.Move(out IButton button);
 
         button.OnClick(out object obj);
 
@@ -240,7 +247,7 @@ public static class GameMethods
             TextLabel[] ArrayOE = listOfElements.ToArray();
 
             UiList<TextLabel> uiList = new UiList<TextLabel>(1,ArrayOE);
-            uiList.Move(out Button exit);
+            uiList.Move(out IButton exit);
 
             exit.OnClick(out object someShit);
         }
@@ -305,7 +312,7 @@ public static class GameMethods
         
 
         UiList<TextLabel> bUiBuy = new UiList<TextLabel>(2,arrayOE);
-        bUiBuy.Move(out Button button);
+        bUiBuy.Move(out IButton button);
 
         button.OnClick(out object smm);
 
@@ -349,7 +356,7 @@ public static void BuySelectedBuilding(object obj)
         ui.Add(exitB);
 
         UiList<TextLabel> uiList = new(1, ui.ToArray());
-        uiList.Move(out Button b);
+        uiList.Move(out IButton b);
 
         b.OnClick(out object obj1);
     }
@@ -406,7 +413,7 @@ public static void BuySelectedBuilding(object obj)
         sellList.Add(exit);
         TextLabel[] sellArray = sellList.ToArray();
         UiList<TextLabel> uiList = new UiList<TextLabel>(sellArray.Length ,sellArray);
-        uiList.Move(out Button button);
+        uiList.Move(out IButton button);
 
     }
 
@@ -427,7 +434,7 @@ public static void BuySelectedBuilding(object obj)
         Button exit = new Button("exit_button", null,nullArr);
 
         UiList<TextLabel> sellOut = new(1,bSell, moneyCount, exit);
-        sellOut.Move(out Button button);
+        sellOut.Move(out IButton button);
     }
 
     public static void SellBuilding(object obj)
@@ -458,7 +465,7 @@ public static void BuySelectedBuilding(object obj)
 
         UiList<TextLabel> bSellList = new(1,buildArrayForSell);
 
-        bSellList.Move(out Button button);
+        bSellList.Move(out IButton button);
 
         button.OnClick(out object ob);
 
@@ -475,7 +482,7 @@ public static void BuySelectedBuilding(object obj)
         Button n = new("no", null, nullArr);
 
         UiList<TextLabel> yeOrN = new(2,areyousure, ye,n);
-        yeOrN.Move(out Button button);
+        yeOrN.Move(out IButton button);
 
             button.OnClick(out object ob);
     }
@@ -495,7 +502,7 @@ public static void BuySelectedBuilding(object obj)
             Button exit = new("exit_button",null,nullArr);
 
             UiList<TextLabel> uiList = new(3,chooseItem, buildItem, resItem, exit);
-            uiList.Move(out Button button);
+            uiList.Move(out IButton button);
 
             button.OnClick(out object ob);
         
@@ -515,7 +522,7 @@ public static void BuySelectedBuilding(object obj)
         Button returnButt = new("return",null,nullArr);
 
         UiList<TextLabel> uiList = new(3,title, loadButt, deleteButt, returnButt);
-        uiList.Move(out Button button);
+        uiList.Move(out IButton button);
 
         button.OnClick(out object ob);
 
@@ -565,7 +572,7 @@ public static void BuySelectedBuilding(object obj)
 
             UiList<TextLabel> uiListForLoad = new(1,fileArray);
 
-            uiListForLoad.Move(out Button button);
+            uiListForLoad.Move(out IButton button);
             button.OnClick(out object pl);
             if (pl != null)
             {
@@ -578,7 +585,7 @@ public static void BuySelectedBuilding(object obj)
             Button lmaoButt = new("exit_button",null,nullArr);
 
             UiList<TextLabel> NoSaves = new(1,lmao, lmaoButt);
-            NoSaves.Move(out Button button);
+            NoSaves.Move(out IButton button);
             return null;
         }
         }
