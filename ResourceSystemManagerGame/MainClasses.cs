@@ -71,16 +71,18 @@ public class Resource
     private string name;
     private float factor;
     private float price;
+    private float producePrice;
     private bool isProducable;
     private List<Resource> resourceProducedFrom;
     private string buildName;
     private string genName;
     private string id;
 
-    public Resource(string Name, float Factor, float Price, bool IsProducable, List<string> IDProducedFrom, string BuildName, string Gen_name, string ID)
+    public Resource(string Name, float Factor, float Price,float ProdPrice, bool IsProducable, List<string> IDProducedFrom, string BuildName, string Gen_name, string ID)
     {
         genName = Loc.Dict[Gen_name]; id=ID;
         name = Loc.Dict[Name]; factor = Factor; price = Price; isProducable = IsProducable; buildName = Loc.Dict[BuildName];
+        producePrice = ProdPrice;
         resourceProducedFrom = new();
         if (IDProducedFrom != null)
         {
@@ -96,7 +98,7 @@ public class Resource
             }
                 if(resourceProducedFrom == null)
                 {
-                    var DefRes = new Resource("Default", 0.5F, 35F, false, null, "DefaultBuild", "Default", "default");
+                    var DefRes = new Resource("Default", 0.5F, 3.5F, 50F, false, null, "DefaultBuild", "Default", "default");
                     resourceProducedFrom.Add(DefRes);
                 }
         }}
@@ -110,6 +112,7 @@ public class Resource
     public bool IsProducable{get{return isProducable;}}
     public string BuildName{get{return buildName;}}
     public string GenName{get{return genName;}}
+    public float ProducePrice{get{return producePrice;}}
     public List<Resource> ResourceProducedFrom{get{return resourceProducedFrom;}}
 
 }

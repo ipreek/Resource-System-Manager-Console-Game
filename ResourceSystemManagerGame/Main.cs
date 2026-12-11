@@ -12,10 +12,11 @@ namespace RSM
 
             OnFirstLaunch.CreateJson();
             Setting.GetCon();
+            ModManager.CheckModFolder();
             object startlangs = (object)Setting.StartLang;
             Loc.GetLoc(startlangs);
             Setting.GetResources();
-            ModManager.CheckModFolder();
+            
             
             Gameplay.Start();
         }

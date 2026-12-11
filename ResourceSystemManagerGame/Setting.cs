@@ -16,6 +16,7 @@ public class ResourceConfig
     public string GenName {get;set;}
     public float Factor {get;set;}
     public float Price {get;set;}
+    public float ProducePrice{get;set;}
     public bool IsProducable {get;set;}
     public List<string> IDProducedFrom {get;set;}
     public string BuildName {get;set;}
@@ -91,7 +92,7 @@ public static class Setting
 
         foreach(ResourceConfig resCon in resListOfConfig)
         {
-            new Resource(resCon.Name, resCon.Factor, resCon.Price, resCon.IsProducable, resCon.IDProducedFrom, resCon.BuildName, resCon.GenName, resCon.ID);
+            new Resource(resCon.Name, resCon.Factor, resCon.Price,resCon.ProducePrice, resCon.IsProducable, resCon.IDProducedFrom, resCon.BuildName, resCon.GenName, resCon.ID);
         }
     }
 }

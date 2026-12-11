@@ -62,13 +62,13 @@ public class Building : Entity
                 int playerLevel = player.Level;
                 int buildingLevel = this.Level;
                 float spendQ = resType.Factor;
-                moneySpend = ammount*(spendQ+1/playerLevel)*spendAmmount;
+                moneySpend = (1-buildingLevel/50)*(ammount*resType.ProducePrice);
                 ammountSpend = 0;
                 returnType = null;
                 this.totalSpending += moneySpend;
                 this.totalIncome += ammount*resType.Price;
                 if (resType.IsProducable == true){
-                ammountSpend = (int)((1/(playerLevel)+(buildingLevel*spendMultiply))*ammountMultiply);
+                ammountSpend = (int)((1-buildingLevel/50)*(spendMultiply*ammountMultiply));
                 foreach(Resource res in resType.ResourceProducedFrom){
                 returnType.Add(res);
                 return true;
@@ -109,7 +109,7 @@ public class Building : Entity
         Console.WriteLine(Loc.Dict["factory_work"]);
         #endif
 
-        int ammount = (int)(((produceQ*(playerLevel+(buildingLevel*spendMultiply)))*ammountMultiply));
+        int ammount = (int)(produceQ*(buildingLevel*spendMultiply)*ammountMultiply);
 
         
 

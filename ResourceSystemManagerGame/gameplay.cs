@@ -79,8 +79,8 @@ public static class Gameplay
         Console.Clear();
         #endif
         while(ProgramIsRunning==true){
-        List<TextLabel> gameMenuList = UserInterface.GameMenu;
-        TextLabel[] gameMenuArr = gameMenuList.ToArray<TextLabel>();
+        List<IRenderable> gameMenuList = UserInterface.GameMenu;
+        IRenderable[] gameMenuArr = gameMenuList.ToArray<IRenderable>();
 
         UiList<TextLabel> ui = new(3,gameMenuArr);
         ui.Move(out IButton button);

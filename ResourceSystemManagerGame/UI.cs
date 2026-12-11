@@ -446,10 +446,10 @@ public class InputField : TextLabel, IRenderable
 
 public static class UserInterface
 {
-    public static List<TextLabel> MainMenu {get;set;} = new();
-    public static List<TextLabel> GameMenu {get;set;} = new();
-    public static List<TextLabel> MainMenuMod {get;set;} = new();
-    public static List<TextLabel> GameMenuMod {get;set;} = new();
+    public static List<IRenderable> MainMenu {get;set;} = new();
+    public static List<IRenderable> GameMenu {get;set;} = new();
+    public static List<IRenderable> MainMenuMod {get;set;} = new();
+    public static List<IRenderable> GameMenuMod {get;set;} = new();
     private static object[] nullArr = {};
     public static void createMainMenu()
     {
@@ -471,7 +471,7 @@ public static class UserInterface
         MainMenu.Add(newGameButt);
         MainMenu.Add(loadGameButt);
         MainMenu.Add(changeLangButt);
-        foreach(TextLabel tl in MainMenuMod)
+        foreach(IRenderable tl in MainMenuMod)
         {
             MainMenu.Add(tl);
         }
@@ -506,7 +506,7 @@ public static class UserInterface
         GameMenu.Add(iButt);
         GameMenu.Add(sButt);
         GameMenu.Add(svButt);
-        foreach(TextLabel tl in GameMenuMod)
+        foreach(IRenderable tl in GameMenuMod)
         {
             GameMenu.Add(tl);
         }

@@ -57,8 +57,8 @@ public static class GameMethods
 
     public static Player? Menu()
     {
-        List<TextLabel> mainMenuList = UserInterface.MainMenu;
-        TextLabel[] mainMenuArr = mainMenuList.ToArray<TextLabel>();
+        List<IRenderable> mainMenuList = UserInterface.MainMenu;
+        IRenderable[] mainMenuArr = mainMenuList.ToArray<IRenderable>();
 
         UiList<TextLabel> menuList = new UiList<TextLabel>(1, mainMenuArr);
         menuList.Move(out IButton selected);
@@ -297,7 +297,7 @@ public static class GameMethods
         foreach(Resource res in resEnum)
         {
            Action<object> action = BuySelectedBuilding;
-           object price = res.Price*buildFactor;
+           object price = res.ProducePrice*buildFactor+res.Price*buildFactor;
            object[] paramListIn = {player, res, price};
            object[] paramList = {paramListIn};
            Button bInBuyList = new Button("build_in_buy_list",action, paramList,res.BuildName, price);
@@ -454,7 +454,8 @@ public static void BuySelectedBuilding(object obj)
             Action<object, object> action = Confirmation;
             object[] paramList = {player, b};
             Action<object> transferedAction = SellChoosedBuilding;
-            object[] arrForSell = {paramList, transferedAction};
+            object[] paramListIn = {paramList};
+            object[] arrForSell = {paramListIn, transferedAction};
             Button bInSellList = new("build_in_sell_list", action,arrForSell,b.ProduceType.BuildName, b.Name, b.Level, b.TotalIncome, b.TotalSpending, b.TotalProfit);
             buildListForSell.Add(bInSellList);
         }

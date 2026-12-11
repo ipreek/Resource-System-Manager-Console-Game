@@ -121,9 +121,8 @@ public class Player : Entity
     }
 
     public void Work()
-    {
-        int Level = this.Level;
-        float Payment = (Level*GameMethods.spendMultiply)*GameMethods.cashAmount;
+    {   float bonus = 1F+(float)(Level-1)/5F;
+        float Payment = (float)GameMethods.cashAmount*bonus;
         int Xp = defaultXp;
         this.LevelUp(Xp, out bool Up);
         this.AddMoney(Payment);
