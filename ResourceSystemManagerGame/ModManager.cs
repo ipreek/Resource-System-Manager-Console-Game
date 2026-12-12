@@ -98,9 +98,6 @@ public static class ModManager
                         string textForTarget = reader.ReadToEnd();
                         string textForMod = reader1.ReadToEnd();
 
-                        Console.WriteLine(targetFile);
-                        Console.WriteLine(fileInModFolder);
-                        Console.ReadLine();
 
                         Dictionary<string,string> getDict = JsonSerializer.Deserialize<Dictionary<string,string>>(textForTarget);
 
