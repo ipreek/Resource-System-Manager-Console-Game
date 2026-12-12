@@ -64,9 +64,5 @@ public class OnFirstLaunch
                     File.WriteAllText(filePath, jsonText);}
                 }
             }
-        
-        
-
-        
     }
 }
