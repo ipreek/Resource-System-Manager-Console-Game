@@ -210,13 +210,13 @@ public static class GameMethods
             int index2 = 0;
             List<TextLabel> listOfElements = new List<TextLabel>();
 
-            TextLabel title = new TextLabel("info_title", player.Name, player.ID, player.Level, player.Expirience, player.GetXpCapForPlayer(), player.Money);
+            TextLabel title = new TextLabel("info_title",true,player.Name, player.ID, player.Level, player.Expirience, player.GetXpCapForPlayer(), player.Money);
             TextLabel storageTitel = new TextLabel("msg_storage");
             listOfElements.Add(title);
             listOfElements.Add(storageTitel);
             foreach(var r in storage)
             {
-                TextLabel resLabel = new TextLabel("res_list", r.Key.Name, r.Value, r.Key.Price);
+                TextLabel resLabel = new TextLabel("res_list",true,r.Key.Name, r.Value, r.Key.Price);
                 listOfElements.Add(resLabel);
                 if(index1 %2 == 0)
             {
@@ -230,7 +230,7 @@ public static class GameMethods
 
             foreach (var b in buildings)
             {
-                TextLabel bLabel = new TextLabel("build_in_list", index2+1, b.ProduceType.BuildName, b.Name, b.Level, b.Expirience, b.GetXpCapForBuild(), b.ProduceType.Name);
+                TextLabel bLabel = new TextLabel("build_in_list",true,index2+1, b.ProduceType.BuildName, b.Name, b.Level, b.Expirience, b.GetXpCapForBuild(), b.ProduceType.Name);
                 if (b.ProduceType.IsProducable == true)
                 {
                     foreach(Resource resource in b.ProduceType.ResourceProducedFrom){
@@ -289,7 +289,7 @@ public static class GameMethods
         #endif
 
         List<TextLabel> listofElements = new();
-        TextLabel money = new TextLabel("money_ammount", player.Money);
+        TextLabel money = new TextLabel("money_ammount", true,player.Money);
         TextLabel selectBuild = new TextLabel("select_build");
         listofElements.Add(money);
         listofElements.Add(selectBuild);
@@ -328,7 +328,7 @@ public static void BuySelectedBuilding(object obj)
         List<TextLabel> ui = new();
 
         object resTypeFactor = resType.Factor*GameMethods.ammountMultiply;
-        TextLabel title = new("build_params", resType.BuildName, Price, resType.Name, resTypeFactor);
+        TextLabel title = new("build_params", true,resType.BuildName, Price, resType.Name, resTypeFactor);
         ui.Add(title);
         if(resType.IsProducable == true)
         { 
@@ -456,7 +456,7 @@ public static void BuySelectedBuilding(object obj)
             Action<object> transferedAction = SellChoosedBuilding;
             object[] paramListIn = {paramList};
             object[] arrForSell = {paramListIn, transferedAction};
-            Button bInSellList = new("build_in_sell_list", action,arrForSell,b.ProduceType.BuildName, b.Name, b.Level, b.TotalIncome, b.TotalSpending, b.TotalProfit);
+            Button bInSellList = new("build_in_sell_list",action,arrForSell,b.ProduceType.BuildName, b.Name, b.Level, b.TotalIncome, b.TotalSpending, b.TotalProfit);
             buildListForSell.Add(bInSellList);
         }
         Button exit = new("exit_button", null, nullArr);

@@ -11,6 +11,7 @@ public interface IRenderable
     public void Render();
     public string Text {get;set;}
     public string RenderedText {get;set;}
+    public bool IsChangedable {get;set;}
 }
 public interface IButton : IRenderable
 {
@@ -23,6 +24,7 @@ public class TextLabel : IRenderable
 {
     public string Text {get;set;}
     public string RenderedText{get;set;}
+    public bool IsChangedable {get;set;} = false;
     public List<object> paramList {get;set;} = new();
     public void Render()
     {
@@ -45,12 +47,20 @@ public class TextLabel : IRenderable
         this.Text = getloc;
         RenderedText = Text;
     }
+    public TextLabel(string locDict, bool IsChange, params object[] parametrs)
+    {
+        IsChangedable = IsChange;
+        string getloc = Loc.Dict[locDict];
+        paramList = parametrs.ToList();
+        this.Text = getloc;
+        RenderedText = Text;
+    }
 }
 
 public class Button :TextLabel, IRenderable, IButton
 {
-
-    public Button(string text, object delegat ,object[] info,params object[] listParams) : base(text, listParams)
+    public int numberInUi {get;set;}
+    public Button(string text, object delegat ,object[] info,params object[] listParams) : base(text, true,listParams)
     {
         if (delegat is Action)
         {
@@ -88,7 +98,6 @@ public class Button :TextLabel, IRenderable, IButton
                     }
                 }
             }
-
     }
 
     public void OnClick(out object obj)
@@ -174,8 +183,11 @@ public class Button :TextLabel, IRenderable, IButton
     }
     public void UnChoose()
     {
+        
+        
         this.IsChoosed = false;
-        this.RenderedText = Text;
+        string newText = String.Format("{0}.{1}  ", numberInUi, Text);
+        this.RenderedText = newText;
     }
 
 
@@ -287,6 +299,8 @@ public class UiList<T>
         return this.Dimensions[dim].FindIndex(e => e.Equals(element));
     }
 
+    Dictionary<IRenderable, (int,int)> listOfButtCoord = new();
+
     public void RenderAll()
     {
         int sum =0;
@@ -294,24 +308,50 @@ public class UiList<T>
         {
             Console.Write("\n");
             foreach(IRenderable tl in list)
-            {   if(tl is IButton){
+            {   
+                if (tl.IsChangedable)
+                {
+                    if(!listOfButtCoord.ContainsKey(tl)){
+                    (int LeftCurrPos, int TopCurrPos)= Console.GetCursorPosition();
+                    listOfButtCoord.Add(tl, (LeftCurrPos, TopCurrPos));
+                    }
+                }
+                
+                if(tl is IButton){
                 sum++;
                 string newText = $"{sum}.{tl.Text}  ";
+                
                 if ((tl as IButton).IsChoosed == false){
                 tl.RenderedText = newText;}
                 tl.Render();
                 
+                (tl as Button).numberInUi = sum;
                 }
                 else
                 {
-                    tl.Render(); Console.Write("\n");
+                    tl.Render();
                 }
+
+                
             }
         }
     }
 
+    public void RenderAllChangedable()
+    {
+
+            foreach(var changedable in listOfButtCoord)
+            {
+                int top = changedable.Value.Item2;
+                int left = changedable.Value.Item1;
+
+                Console.SetCursorPosition(left, top);
+                changedable.Key.Render();
+            }
+    }
     public void Move(out IButton? button)
     {
+        
         Pointer MovingPointer = new Pointer();
         IButton? selectedButton = (IButton)Dimensions[1][0];
         IButton? lastButton = (IButton)Dimensions[1][0];
@@ -325,11 +365,21 @@ public class UiList<T>
         {
             button = null;
         }
-        while(true){
-            #if !DEBUG
+        #if !DEBUG
             Console.Clear();
             #endif
+        RenderAll();
+
+        while(true){
+            
+            #if !DEBUG
+            RenderAllChangedable();
+            #endif
+
+            #if DEBUG
             RenderAll();
+            #endif
+            
             if(Console.KeyAvailable){
             var key = Console.ReadKey(true);
             switch (key.Key)
