@@ -50,24 +50,28 @@ public static class threads
             GameMethods.CurrentPlayer = player;
             double now = sw.Elapsed.TotalSeconds;
             double dt = (now-lastS);
+            UpdateMods();
+            
             if(dt >= 1)
             {
+                
                 calculateProducePrice();
                 calculateProduce(player);
                 lastS = now;
+
             }
             //Thread.Sleep(50);
         }
     }
 
-    public static void UpdateMods(object? obj)
+    public static void UpdateMods()
     {
         var mods = ModManager.modList;
-        while(ThreadIsRunning){
+
         foreach(IMod mod in mods)
         {
             mod.PerTick();
             Thread.Sleep(50);
-        }}
+        }
     }
 }

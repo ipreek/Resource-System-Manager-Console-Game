@@ -31,9 +31,7 @@ public class Player : Entity
 
     public void AddResource(Resource res, int ammount)
     {
-        lock (_buildingLock){
         Storage[res] += ammount;
-        }
     }
 
     public string ID
@@ -51,8 +49,7 @@ public class Player : Entity
             }
             else
             {
-                lock(_buildingLock){
-                Storage[res] -= ammount;}
+                Storage[res] -= ammount;
             }
         }
         else
@@ -75,38 +72,42 @@ public class Player : Entity
     public void AddMoney(float plus)
     {
         float defaultMoney = this.Money; //нужно для проверки, если дефолтмани меньше 0, а итоговое значение больше нуля, то убирает статус долга
-        lock(_buildingLock){
-        this.Money += plus;}
+        this.Money += plus;
         if (defaultMoney<0 && this.Money>=0)
         {
             this.HasDebt = false;
         }
-
     }
     public void RemoveMoney(float minus)
     {
         float defaultMoney = this.Money; //нужно для проверки, если дефолтмани больше нуля, а итогове значение меньше нуля, то дает статус долга
-        lock (_buildingLock){
-        this.Money -= minus;}
+
+        this.Money -= minus;
         if (this.Money < 0 && defaultMoney >=0)
         {
             this.HasDebt = true;
+            object[] nullArr = {}; 
+
+            #if !DEBUG
+            TextLabel tl = new("no_money");
+            Button exB = new("exit_button",null,nullArr);
+
+            UiList<IRenderable> uiList = new(1, tl, exB);
+
+            uiList.Move(out IButton b);
+            #endif
         }
     }
 
     public void AddBuilding(Building b)
     {
-        lock (_buildingLock){
         playerBuildings.Add(b);
         b.Owner = this;
-        }
     }
     public void RemoveBuilding(Building b)
     {
-        lock (_buildingLock){
         playerBuildings.Remove(b);
         b.Owner = null;
-        }
     }
     public List<Building> GetBuildings()
     {
@@ -115,9 +116,7 @@ public class Player : Entity
         {
             newList.Add(b);
         }
-        lock(_buildingLock){
         return newList;
-        }
     }
 
     public void Work()
@@ -129,11 +128,11 @@ public class Player : Entity
         List<TextLabel> list = new();
         if (Up)
         {
-            TextLabel levelup = new("level_reach",this.Level);
+            TextLabel levelup = new("level_reach",()=>this.Level);
             list.Add(levelup);
         }
-        TextLabel money = new("earn_money", Payment);
-        TextLabel xp = new("gain_exp", Xp);
+        TextLabel money = new("earn_money", ()=>Payment);
+        TextLabel xp = new("gain_exp", ()=>Xp);
         object[] nullArr = {};
         Button exit = new("exit_button", null,nullArr);
         list.Add(money);
@@ -158,8 +157,7 @@ public class Player : Entity
         {
             resDict.Add(res.Key, res.Value);
         }
-        lock(_buildingLock){
-        return resDict;}
+        return resDict;
     }
 
     public Player()

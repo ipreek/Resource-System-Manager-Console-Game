@@ -29,6 +29,7 @@ public class Loc
         Dict = JsonSerializer.Deserialize<Dictionary<string, string>>(jsonText) ?? new Dictionary<string, string>();
         SetStartLang(lang);
         UserInterface.createMainMenu();
+        
         Console.WriteLine(Loc.Dict["loc_succ"]);
     }
 

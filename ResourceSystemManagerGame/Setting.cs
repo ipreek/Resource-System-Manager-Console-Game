@@ -35,7 +35,6 @@ public static class Setting
     private static int BuildingSpendAmmount {get;set;}
     private static int BuildingNeededSecs {get;set;}
     private static string Version {get;set;}
-    private static int Hz{get;set;}
     private static int NeededSecsForRes{get;set;}
     public static string StartLang {get;set;}
     public static string mainVersion {get;set;}
@@ -61,7 +60,6 @@ public static class Setting
         EntityLvlPow = float.Parse(listOfConfig["EntityLvlPow"], CultureInfo.InvariantCulture);
         BuildingSpendAmmount = Int32.Parse(listOfConfig["BuildingSpendAmmount"]);
         BuildingNeededSecs = Int32.Parse(listOfConfig["BuildingNeededSecs"]);
-        Hz = Int32.Parse(listOfConfig["UpdateHz"]);
         NeededSecsForRes = Int32.Parse(listOfConfig["NeededSecsForRes"]);
         StartLang = listOfConfig["startLang"];
 
@@ -76,7 +74,6 @@ public static class Setting
         Gameplay.version = Version;
         Building.neededSeconds = BuildingNeededSecs;
         Building.spendAmmount = BuildingSpendAmmount;
-        Ui.SpeedOfUpdate = Hz;
         threads.neededSecsForRes = NeededSecsForRes;
     }
 

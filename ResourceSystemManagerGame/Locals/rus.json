@@ -6,7 +6,7 @@
     "change_lang": "Сменить язык",
     "new_char_name": "Введите имя персонажа",
     "info_title": "Игрок {0} ID: {1} Уровень: {2}({3}/{4}), Деньги: {5:F2} \n",
-    "msg_storage": "Хранилище:",
+    "msg_storage": "Хранилище:\n",
     "res_Coal": "Уголь",
     "res_Ore": "Руда",
     "res_Plant": "Растение",
@@ -63,7 +63,7 @@
     "return": "Вернуться",
     "not_sell": "Нечего продавать:(\n",
     "game_title": "\tResource System Manager - console edition\n\t\t{0}",
-    "res_list": "{0}: {1} Цена: {2:F2}\n",
+    "res_list": "{0}: {1} Цена: {2:F2}",
     "title_ph": "{0}",
     "build" : "Построить",
     "work": "Работать",
@@ -89,5 +89,6 @@
     "build_battery": "Завод батарей",
     "res_canFood": "Консервы",
     "gen_canFood": "Консерв",
-    "build_canFood": "Производство консерв"
+    "build_canFood": "Производство консерв",
+    "no_money": "Вы в долгах и все ваши постройки больше не работают!"
 }

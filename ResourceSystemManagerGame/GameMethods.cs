@@ -144,7 +144,7 @@ public static class GameMethods
             fileName = fileName.Replace(".json", "");
             object[] info = [fileName];
 
-            Button lang = new Button("title_ph", changelang,info,title);
+            Button lang = new Button("title_ph", changelang,info,()=>title);
             listOfElements.Add(lang);
             files.Add(str);
             index++;}
@@ -210,13 +210,16 @@ public static class GameMethods
             int index2 = 0;
             List<TextLabel> listOfElements = new List<TextLabel>();
 
-            TextLabel title = new TextLabel("info_title",true,player.Name, player.ID, player.Level, player.Expirience, player.GetXpCapForPlayer(), player.Money);
+            Func<object>[] paramList = {()=>player.Name, ()=>player.ID, ()=>player.Level, ()=>player.Expirience, ()=>player.GetXpCapForPlayer(), ()=>player.Money};
+
+            TextLabel title = new TextLabel("info_title",true, paramList);
             TextLabel storageTitel = new TextLabel("msg_storage");
             listOfElements.Add(title);
             listOfElements.Add(storageTitel);
             foreach(var r in storage)
             {
-                TextLabel resLabel = new TextLabel("res_list",true,r.Key.Name, r.Value, r.Key.Price);
+                Func<object>[] resParamList = {()=>r.Key.Name, ()=>r.Value, ()=>r.Key.Price};
+                TextLabel resLabel = new TextLabel("res_list",true, resParamList);
                 listOfElements.Add(resLabel);
                 if(index1 %2 == 0)
             {
@@ -230,7 +233,8 @@ public static class GameMethods
 
             foreach (var b in buildings)
             {
-                TextLabel bLabel = new TextLabel("build_in_list",true,index2+1, b.ProduceType.BuildName, b.Name, b.Level, b.Expirience, b.GetXpCapForBuild(), b.ProduceType.Name);
+                Func<object>[] bParamList = {()=>index2+1, ()=>b.ProduceType.BuildName, ()=>b.Name, ()=>b.Level, ()=>b.Expirience, ()=>b.GetXpCapForBuild(), ()=>b.ProduceType.Name};
+                TextLabel bLabel = new TextLabel("build_in_list",true,bParamList);
                 if (b.ProduceType.IsProducable == true)
                 {
                     foreach(Resource resource in b.ProduceType.ResourceProducedFrom){
@@ -289,7 +293,7 @@ public static class GameMethods
         #endif
 
         List<TextLabel> listofElements = new();
-        TextLabel money = new TextLabel("money_ammount", true,player.Money);
+        TextLabel money = new TextLabel("money_ammount", true,()=>player.Money);
         TextLabel selectBuild = new TextLabel("select_build");
         listofElements.Add(money);
         listofElements.Add(selectBuild);
@@ -300,7 +304,8 @@ public static class GameMethods
            object price = res.ProducePrice*buildFactor+res.Price*buildFactor;
            object[] paramListIn = {player, res, price};
            object[] paramList = {paramListIn};
-           Button bInBuyList = new Button("build_in_buy_list",action, paramList,res.BuildName, price);
+           Func<object>[] paramForText = {()=>res.BuildName,()=> price};
+           Button bInBuyList = new Button("build_in_buy_list",action, paramList,paramForText);
            listofElements.Add(bInBuyList);
         }
 
@@ -328,7 +333,8 @@ public static void BuySelectedBuilding(object obj)
         List<TextLabel> ui = new();
 
         object resTypeFactor = resType.Factor*GameMethods.ammountMultiply;
-        TextLabel title = new("build_params", true,resType.BuildName, Price, resType.Name, resTypeFactor);
+        Func<object>[] paramList = {()=>resType.BuildName,()=>Price,()=>resType.BuildName, ()=>resTypeFactor};
+        TextLabel title = new("build_params", true, paramList);
         ui.Add(title);
         if(resType.IsProducable == true)
         { 
@@ -337,7 +343,7 @@ public static void BuySelectedBuilding(object obj)
             foreach(Resource product in resType.ResourceProducedFrom)
             {   
                 object productFactor = product.Factor*spendMultiply*ammountMultiply;
-                TextLabel param0 = new("res_produced_params", product.Name, productFactor);
+                TextLabel param0 = new("res_produced_params", ()=>product.Name, ()=>productFactor);
                 ui.Add(param0);
             }
         }
@@ -387,12 +393,12 @@ public static void BuySelectedBuilding(object obj)
             player.AddMoney(res.Key.Price*res.Value);
             if (res.Value != 0){
             if (res.Value != 1 && res.Value != 11 && (res.Value-1)%10!=0){
-            TextLabel resLabel = new TextLabel("sell_res", res.Value, res.Key.GenName, res.Key.Price*res.Value);
+            TextLabel resLabel = new TextLabel("sell_res", ()=>res.Value, ()=>res.Key.GenName, ()=>res.Key.Price*res.Value);
             sellList.Add(resLabel);
             }
             else
             {
-                TextLabel resLabel = new TextLabel("sell_res", res.Value, res.Key.Name, res.Key.Price*res.Value);
+                TextLabel resLabel = new TextLabel("sell_res", ()=>res.Value, ()=>res.Key.Name, ()=>res.Key.Price*res.Value);
                 sellList.Add(resLabel);
             }}
         }
@@ -401,7 +407,7 @@ public static void BuySelectedBuilding(object obj)
         Console.SetCursorPosition(CursorPos.Left-2, CursorPos.Top);
         Console.Write("!");
         #endif
-        TextLabel moneyCount = new TextLabel("money_sell_count", player.Money);
+        TextLabel moneyCount = new TextLabel("money_sell_count", ()=>player.Money);
         sellList.Add(moneyCount);
         }
         else
@@ -429,8 +435,8 @@ public static void BuySelectedBuilding(object obj)
         player.RemoveBuilding(build);
         player.AddMoney(Price);
 
-        TextLabel bSell = new TextLabel("sell_build", build.ProduceType.BuildName, build.Name, Price);
-        TextLabel moneyCount = new TextLabel("money_sell_coun", player.Money);
+        TextLabel bSell = new TextLabel("sell_build", ()=>build.ProduceType.BuildName, ()=>build.Name, ()=>Price);
+        TextLabel moneyCount = new TextLabel("money_sell_coun", ()=>player.Money);
         Button exit = new Button("exit_button", null,nullArr);
 
         UiList<TextLabel> sellOut = new(1,bSell, moneyCount, exit);
@@ -456,7 +462,8 @@ public static void BuySelectedBuilding(object obj)
             Action<object> transferedAction = SellChoosedBuilding;
             object[] paramListIn = {paramList};
             object[] arrForSell = {paramListIn, transferedAction};
-            Button bInSellList = new("build_in_sell_list",action,arrForSell,b.ProduceType.BuildName, b.Name, b.Level, b.TotalIncome, b.TotalSpending, b.TotalProfit);
+            Func<object>[] paramForText = {()=>b.ProduceType.BuildName, ()=>b.Name, ()=>b.Level, ()=>b.TotalIncome, ()=>b.TotalSpending, ()=>b.TotalProfit};
+            Button bInSellList = new("build_in_sell_list",action,arrForSell,paramForText);
             buildListForSell.Add(bInSellList);
         }
         Button exit = new("exit_button", null, nullArr);
@@ -515,7 +522,7 @@ public static void BuySelectedBuilding(object obj)
         playerCopy pC = (playerCopy)obj;
         object[] objArrpC = {pC};
         object[] objArr = {objArrpC, DeleteFile};
-        TextLabel title = new("player_in_load", pC.Name, pC.ID, pC.SaveDate);
+        TextLabel title = new("player_in_load", ()=>pC.Name, ()=>pC.ID, ()=>pC.SaveDate);
         Func<object, Player> LoadP = SaveAndLoad.Load;
         Action<object, object> deleteP = Confirmation;
         Button loadButt = new("load", LoadP, objArrpC);
@@ -563,7 +570,7 @@ public static void BuySelectedBuilding(object obj)
             {
                 object[] arrForFunc = {pC};
                 Func<object, Player> func = ConfirmLoad;
-                Button fileForLoad = new("player_in_load", func,arrForFunc,pC.Name, pC.ID, pC.SaveDate);
+                Button fileForLoad = new("player_in_load", func,arrForFunc,()=>pC.Name, ()=>pC.ID, ()=>pC.SaveDate);
                fileList.Add(fileForLoad);
             }
             Button exit = new("exit_button",null,nullArr);

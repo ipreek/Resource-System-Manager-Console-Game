@@ -63,7 +63,7 @@
     "return": "Return",
     "not_sell": "Nothing to sell:(\n",
     "game_title": "\tResource System Manager - console edition\n\t\t{0}",
-    "res_list": "{0}: {1} Price: {2:F2}\n",
+    "res_list": "{0}: {1} Price: {2:F2}",
     "title_ph": "{0}",
     "build" : "Build",
     "work": "Work",
@@ -89,5 +89,6 @@
     "build_battery": "Battery fabric",
     "res_canFood": "Canned Food",
     "gen_canFood": "Canned Food",
-    "build_canFood": "Canned Food Production"
+    "build_canFood": "Canned Food Production",
+    "no_money": "You in debt and all your buildings stops working!"
 }

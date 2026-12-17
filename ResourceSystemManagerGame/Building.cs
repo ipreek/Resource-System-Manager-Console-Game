@@ -50,8 +50,9 @@ public class Building : Entity
     public void ProduceCooldown(Player player)
     {
         this.lastedSeconds++;
-        if(lastedSeconds >= neededSeconds)
+        if(lastedSeconds >= 1)
         {
+
             this.Produce(player);
             this.lastedSeconds = 0;
         }
@@ -71,6 +72,7 @@ public class Building : Entity
                 ammountSpend = (int)((1-buildingLevel/50)*(spendMultiply*ammountMultiply));
                 foreach(Resource res in resType.ResourceProducedFrom){
                 returnType.Add(res);
+                
                 return true;
                 }}
                 return true;
@@ -82,7 +84,7 @@ public class Building : Entity
             player.RemoveMoney(moneySpend);
             this.LevelUp((int)(ammount*returnType.Factor*xpMultiply), out bool AlwaysFalse);
             player.AddResource(returnType, ammount);
-            
+
             if (SpendResource != null)
             {
                 foreach(var res in SpendResource){
@@ -110,8 +112,6 @@ public class Building : Entity
         #endif
 
         int ammount = (int)(produceQ*(buildingLevel*spendMultiply)*ammountMultiply);
-
-        
 
         CompleteSpend(player, resType, ammount);
     }

@@ -25,42 +25,53 @@ public class TextLabel : IRenderable
     public string Text {get;set;}
     public string RenderedText{get;set;}
     public bool IsChangedable {get;set;} = false;
-    public List<object> paramList {get;set;} = new();
+    public List<Func<object>> paramList {get;set;} = new();
     public void Render()
     {
-        StringBuilder sb = new StringBuilder();
-
-        sb.AppendFormat(RenderedText, paramList.ToArray());
-
         if(paramList.Count > 0)
         {
+        StringBuilder sb = new StringBuilder();
+
+        List<object> listForText = new();
+        
+        foreach(var obj in paramList)
+            {
+                object def = obj();
+                listForText.Add(def);
+            }
+
+        sb.AppendFormat(RenderedText, listForText.ToArray());
+        
             RenderedText = sb.ToString();
+
+            Console.Write(sb.ToString());
+            return;
         }
-        Console.Write(this.RenderedText);
+        Console.Write(RenderedText);
     }
 
 
-    public TextLabel(string locDict, params object[] parametrs)
+    public TextLabel(string locDict, params Func<object>[] parametrs)
     {
         string getloc = Loc.Dict[locDict];
-        paramList = parametrs.ToList();
         this.Text = getloc;
         RenderedText = Text;
+        paramList = parametrs.ToList();
     }
-    public TextLabel(string locDict, bool IsChange, params object[] parametrs)
+    public TextLabel(string locDict, bool IsChange, params Func<object>[] parametrs)
     {
         IsChangedable = IsChange;
         string getloc = Loc.Dict[locDict];
-        paramList = parametrs.ToList();
         this.Text = getloc;
         RenderedText = Text;
+        paramList = parametrs.ToList();
     }
 }
 
 public class Button :TextLabel, IRenderable, IButton
 {
     public int numberInUi {get;set;}
-    public Button(string text, object delegat ,object[] info,params object[] listParams) : base(text, true,listParams)
+    public Button(string text, object delegat ,object[] info,params Func<object>[] listParams) : base(text, true,listParams)
     {
         if (delegat is Action)
         {
@@ -183,8 +194,6 @@ public class Button :TextLabel, IRenderable, IButton
     }
     public void UnChoose()
     {
-        
-        
         this.IsChoosed = false;
         string newText = String.Format("{0}.{1}  ", numberInUi, Text);
         this.RenderedText = newText;
@@ -194,20 +203,8 @@ public class Button :TextLabel, IRenderable, IButton
     
 }
 
-public static class Ui
-{
-    private static int _SpeedOfUpdate{get;set;}
-
-    public static int SpeedOfUpdate {
-        set{
-        _SpeedOfUpdate=1000/value;}
-        get{return _SpeedOfUpdate;}
-        }
-}
-
 public class UiList<T>
 {
-    private static int _SpeedOfUpdate {get;set;} = Ui.SpeedOfUpdate;
     public T UiElement {get;set;}
     private List<List<IRenderable>> Dimensions {get;set;} = new List<List<IRenderable>>();
     public UiList(int LengthOfUiDimension ,params IRenderable[] uiElements)
@@ -432,6 +429,14 @@ public class UiList<T>
                             breakTheCycle = true;
                         }
                 break; 
+                #if DEBUG
+                case ConsoleKey.M:
+                        if (GameMethods.CurrentPlayer != null)
+                        {
+                            GameMethods.CurrentPlayer.AddMoney(50000000);
+                        }
+                break;
+                #endif
             }
             lastButton?.UnChoose();
             
@@ -443,7 +448,7 @@ public class UiList<T>
                 break;
             }
             }
-            Thread.Sleep(_SpeedOfUpdate);
+            Thread.Sleep(50);
         }
     }
 
@@ -503,7 +508,7 @@ public static class UserInterface
     private static object[] nullArr = {};
     public static void createMainMenu()
     {
-        TextLabel name = new TextLabel("game_title", Gameplay.version);
+        TextLabel name = new TextLabel("game_title", ()=>Gameplay.version);
         Func<Player> newGame = GameMethods.NewGame;
         Func<Player> loadGame = GameMethods.Load;
         Action changeLang = GameMethods.ChangeLang;

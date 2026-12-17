@@ -22,7 +22,6 @@ public static class ModManager
 {
     public static object _lock = new object();
     public static List<IMod> modList {get;set;} = new();
-    public static Thread ModThread = new Thread(new ParameterizedThreadStart(threads.UpdateMods));
     public static void CheckModFolder()
     {
         string localDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
@@ -151,9 +150,6 @@ public static class ModManager
                 }
             }
         }
-
-        ModThread.Name = "ModThread";
-        ModThread.Start();
 
     }
 }

@@ -66,7 +66,7 @@ public static class Gameplay
             Update(player);
         }catch(Exception ex)
             {
-                Console.WriteLine("{0}\n{1}",ex.Message, ex.StackTrace);
+                Console.WriteLine("{0}\n{1}",ex.Message,ex.StackTrace);
                 Console.WriteLine("Thread terminated!");
                 Console.ReadLine();
             }
@@ -106,7 +106,6 @@ public static class Gameplay
         threads.ThreadIsRunning = false;
         try{
         producingThread.Join();
-        ModManager.ModThread.Join();
         }catch(Exception ex)
         {
             Console.WriteLine("Thread not started!");
