@@ -76,7 +76,7 @@
     "log_2": "05/12/2026:   1.2\n-Changed UI system\n-Added config file\n-Added method on start for creating setting files\n",
     "log_3": "06/12/2026:   1.2.1\n-Changed display in working, selling and load menu\n-Added update logs\n-Fixed bug when resources and buildings don't translate to other languages\n-Added saving of started language for selected by player\n-Fixed bug where save file cannot be deleted\n",
     "log_4": "10/12/2026:   1.2.2\n-Added info about building in build menu\n-Changed the way buttons working\n-Added new method for creating UI and modifying it (for main menu and game menu)\n-Fixed some bugs\n-Changed info about player and building\n-Changed balance of economics\n-Added two new type of resources: canned food and batteries\n",
-    "log_5": "__/__/____:   1.3\n-Added support for mods\n-Changed baslance\n-Changed render of changedable blocks of text\n",
+    "log_5": "17/12/2026:   1.3\n-Added support for mods\n-Changed baslance\n-Changed render of changedable blocks of text\n-Added Version comparer for games and in-game files (not saves)",
     "next": ">>",
     "prev": "<<",
     "build_params": "Building: {0}\nPrice: {1}\nResource type: {2}(default production: {3})\n",
