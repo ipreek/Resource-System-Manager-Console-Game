@@ -11,6 +11,7 @@ namespace RSM
             Console.WriteLine("Loading...");
 
             OnFirstLaunch.CreateJson();
+            OnFirstLaunch.CompareVersions();
             Setting.GetCon();
             ModManager.CheckModFolder();
             object startlangs = (object)Setting.StartLang;
