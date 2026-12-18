@@ -16,7 +16,10 @@ public static class threads
     public static void calculateProduce(Player player)
     {
         if (player == null){return;}
-        IEnumerable<Building> getBuildings = player?.GetBuildings();
+        IEnumerable<Building> getBuildings;
+
+        getBuildings = player?.GetBuildings();
+        
         foreach(var b in getBuildings){
             b.ProduceCooldown(player);
         }
@@ -26,6 +29,7 @@ public static class threads
     {
         lastedSecs++;
         if(lastedSecs >= neededSecsForRes){
+
         IList<Resource> getRess = Resource.ResourceList;
         foreach(var res in getRess)
         {

@@ -57,6 +57,8 @@ public class Building : Entity
             this.lastedSeconds = 0;
         }
     }
+
+    object _lock = new();
     //используется для расчета трат(вызывается только если траты есть)
     public bool CalculateSpend(Player player, Resource resType, int ammount, out int ammountSpend, out float moneySpend, out List<Resource> returnType)
             {
@@ -81,8 +83,10 @@ public class Building : Entity
     {
         CalculateSpend(player, returnType, ammount, out var ammountSpend, out var moneySpend, out var SpendResource);
         try{
+
+
             player.RemoveMoney(moneySpend);
-            this.LevelUp((int)(ammount*returnType.Factor*xpMultiply), out bool AlwaysFalse);
+            this.LevelUp((int)(ammount*returnType.Factor*xpMultiply*0.1), out bool AlwaysFalse);
             player.AddResource(returnType, ammount);
 
             if (SpendResource != null)

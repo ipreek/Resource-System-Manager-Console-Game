@@ -1,10 +1,12 @@
 using System;
 using System.Collections;
 using System.ComponentModel.DataAnnotations;
+using System.Reflection.Metadata;
 using System.Text;
 using System.Threading.Tasks.Dataflow;
 
 namespace RSM;
+
 
 public interface IRenderable
 {
@@ -26,28 +28,28 @@ public class TextLabel : IRenderable
     public string RenderedText{get;set;}
     public bool IsChangedable {get;set;} = false;
     public List<Func<object>> paramList {get;set;} = new();
-    public void Render()
+    object _lock = new();
+
+    public void Render()    
     {
+        string res = RenderedText;
+      
         if(paramList.Count > 0)
         {
         StringBuilder sb = new StringBuilder();
-
-        List<object> listForText = new();
         
-        foreach(var obj in paramList)
-            {
-                object def = obj();
-                listForText.Add(def);
-            }
-
-        sb.AppendFormat(RenderedText, listForText.ToArray());
+        lock(_lock){
+        var values = paramList.Select(f=>f()).ToArray();
         
-            RenderedText = sb.ToString();
 
-            Console.Write(sb.ToString());
+        sb.AppendFormat(RenderedText, values);
+        
+            res = sb.ToString();
+        }
+            Console.Write(res);
             return;
         }
-        Console.Write(RenderedText);
+        Console.Write(res);
     }
 
 
@@ -56,7 +58,10 @@ public class TextLabel : IRenderable
         string getloc = Loc.Dict[locDict];
         this.Text = getloc;
         RenderedText = Text;
-        paramList = parametrs.ToList();
+        foreach(Func<object> obj in parametrs)
+        {
+            paramList.Add((Func<object>)obj);
+        }
     }
     public TextLabel(string locDict, bool IsChange, params Func<object>[] parametrs)
     {
@@ -64,7 +69,10 @@ public class TextLabel : IRenderable
         string getloc = Loc.Dict[locDict];
         this.Text = getloc;
         RenderedText = Text;
-        paramList = parametrs.ToList();
+        foreach(Func<object> obj in parametrs)
+        {
+            paramList.Add((Func<object>)obj);
+        }
     }
 }
 
@@ -376,7 +384,7 @@ public class UiList<T>
             #if DEBUG
             RenderAll();
             #endif
-            
+
             if(Console.KeyAvailable){
             var key = Console.ReadKey(true);
             switch (key.Key)

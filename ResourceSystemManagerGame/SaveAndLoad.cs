@@ -76,7 +76,7 @@ public class SaveAndLoad
                 playerC.BuildingList.Add(bC);
             }
 
-            foreach(var res in p.GetStorage())
+            foreach(var res in p.Storage)
             {
                 playerC.ResourceList.Add(res.Key.ID, res.Value);
             }

@@ -11,6 +11,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Reflection.Metadata.Ecma335;
 using System.Runtime.Intrinsics.X86;
+using System.Security.Cryptography;
 namespace RSM;
 
 public static class GameMethods
@@ -204,21 +205,21 @@ public static class GameMethods
     public static void Info(object obj)
     {   
             Player player = (Player)obj;
-            IDictionary<Resource, int> storage = player.GetStorage();
             IEnumerable<Building> buildings = player.GetBuildings();
             int index1 = 0;
             int index2 = 0;
             List<TextLabel> listOfElements = new List<TextLabel>();
 
-            Func<object>[] paramList = {()=>player.Name, ()=>player.ID, ()=>player.Level, ()=>player.Expirience, ()=>player.GetXpCapForPlayer(), ()=>player.Money};
+            Func<object>[] paramList = {()=>player.Name, ()=> player.ID, ()=>player.Level, ()=>player.Expirience, ()=>player.GetXpCapForPlayer(), ()=>player.Money};
 
             TextLabel title = new TextLabel("info_title",true, paramList);
             TextLabel storageTitel = new TextLabel("msg_storage");
             listOfElements.Add(title);
             listOfElements.Add(storageTitel);
-            foreach(var r in storage)
+            foreach(var key in player.Storage.Keys)
             {
-                Func<object>[] resParamList = {()=>r.Key.Name, ()=>r.Value, ()=>r.Key.Price};
+                var r = key;
+                Func<object>[] resParamList = {()=>r.Name, ()=>player.Storage[r], ()=>r.Price};
                 TextLabel resLabel = new TextLabel("res_list",true, resParamList);
                 listOfElements.Add(resLabel);
                 if(index1 %2 == 0)
@@ -374,7 +375,7 @@ public static void BuySelectedBuilding(object obj)
         Console.Clear();
         #endif
         bool IsSell = false;
-        IDictionary<Resource, int> playerStorage = player.GetStorage();
+        IDictionary<Resource, int> playerStorage = player.Storage;
         foreach(var res in playerStorage)
         {
             if(res.Value != 0)

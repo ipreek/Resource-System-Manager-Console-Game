@@ -26,12 +26,14 @@ public class Player : Entity
         }
     }
 
-    private Dictionary<Resource, int> Storage = new Dictionary<Resource, int>()
+    public Dictionary<Resource, int> Storage {get;} = new Dictionary<Resource, int>()
     {};
 
     public void AddResource(Resource res, int ammount)
     {
+        lock(_buildingLock){
         Storage[res] += ammount;
+        }
     }
 
     public string ID
@@ -41,6 +43,7 @@ public class Player : Entity
     }
     public void RemoveResource(Resource res, int ammount)
     {
+        lock(_buildingLock){
         int resAmm = Storage[res];
         if(ammount >=0){
             if (resAmm - ammount < 0)
@@ -55,7 +58,7 @@ public class Player : Entity
         else
         {
             throw new InvalidOperationException();
-        }
+        }}
     }
 
     public bool HasDebt
@@ -71,15 +74,19 @@ public class Player : Entity
 
     public void AddMoney(float plus)
     {
+        lock(_buildingLock){
         float defaultMoney = this.Money; //нужно для проверки, если дефолтмани меньше 0, а итоговое значение больше нуля, то убирает статус долга
         this.Money += plus;
+
         if (defaultMoney<0 && this.Money>=0)
         {
             this.HasDebt = false;
         }
+        }
     }
     public void RemoveMoney(float minus)
     {
+        lock(_buildingLock){
         float defaultMoney = this.Money; //нужно для проверки, если дефолтмани больше нуля, а итогове значение меньше нуля, то дает статус долга
 
         this.Money -= minus;
@@ -96,7 +103,7 @@ public class Player : Entity
 
             uiList.Move(out IButton b);
             #endif
-        }
+        }}
     }
 
     public void AddBuilding(Building b)
@@ -148,16 +155,6 @@ public class Player : Entity
     public int GetXpCapForPlayer()
     {
         return xpCap(this.Level);
-    }
-
-    public IDictionary<Resource, int> GetStorage()
-    {
-        IDictionary<Resource, int> resDict = new Dictionary<Resource, int>();
-        foreach(var res in Storage)
-        {
-            resDict.Add(res.Key, res.Value);
-        }
-        return resDict;
     }
 
     public Player()
