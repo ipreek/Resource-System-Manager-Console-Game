@@ -50,7 +50,7 @@ public class Building : Entity
     public void ProduceCooldown(Player player)
     {
         this.lastedSeconds++;
-        if(lastedSeconds >= 1)
+        if(lastedSeconds >= neededSeconds)
         {
 
             this.Produce(player);
