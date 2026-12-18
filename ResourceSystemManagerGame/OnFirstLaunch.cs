@@ -92,6 +92,7 @@ public class OnFirstLaunch
             {
                 if (dictInFile["mainVersion"] != dictInAss["mainVersion"])
                 {
+                    dictInFile["mainVersion"] = Setting.mainVersion;
                     ChangeIsNeeded = true;
                 }
                 else
@@ -100,17 +101,13 @@ public class OnFirstLaunch
                     {
                         if (!dictInFile.ContainsKey(str.Key))
                         {
+                            dictInFile.Add(str.Key, str.Value);
                             ChangeIsNeeded = true;
                         }
                     }
                 }
             }
             else
-            {
-               ChangeIsNeeded = true;
-            }
-
-            if (ChangeIsNeeded)
             {
                 foreach(var str in dictInAss)
                 {
@@ -121,9 +118,11 @@ public class OnFirstLaunch
 
                     dictInFile["mainVersion"] = Setting.mainVersion;
                 }
+               ChangeIsNeeded = true;
+            }
 
-                
-                
+            if (ChangeIsNeeded)
+            {
                 string newJsonText = JsonSerializer.Serialize(dictInFile, option);
                 lock(_lock){
                 File.WriteAllText(neededPath, newJsonText);

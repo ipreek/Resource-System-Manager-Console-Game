@@ -127,10 +127,10 @@ public static class GameMethods
         int index = 1;
         var ass = Assembly.GetExecutingAssembly();
         string[] stream = ass.GetManifestResourceNames();
-        string title = "";
         List<TextLabel> listOfElements = new();
         List<string> files = new();
         listOfElements.Add(langMenu);
+        
         foreach(string str in stream)
         {
             if(str.Contains("Locals")){
@@ -138,7 +138,7 @@ public static class GameMethods
             StreamReader sr = new StreamReader(fstr);
             string str11 = sr.ReadToEnd();
             Dictionary<string, string> jsonstr = JsonSerializer.Deserialize<Dictionary<string,string>>(str11);
-            title = jsonstr["title"];
+            string title = jsonstr["title"];
             Action<object> changelang = Loc.GetLoc;
 
             string fileName = str.Replace("ResourceSystemManagerGame.Locals.", "");

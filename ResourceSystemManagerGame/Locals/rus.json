@@ -63,7 +63,7 @@
     "return": "Вернуться",
     "not_sell": "Нечего продавать:(\n",
     "game_title": "\tResource System Manager - console edition\n\t\t{0}",
-    "res_list": "{0}: {1} Цена: {2:F2}",
+    "res_list": "{0}: {1} Цена: {2:F2}\n",
     "title_ph": "{0}",
     "build" : "Построить",
     "work": "Работать",
